@@ -10,6 +10,7 @@ import android.text.TextUtils;
 import android.graphics.Bitmap;
 
 import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.UserConfig;
@@ -290,6 +291,7 @@ public class OwpengramServers {
      * just for not being a hardcoded preset.
      */
     public static boolean serverSupportsPremium(int accountNum) {
+        if (!BuildVars.PREMIUM_ENABLED) return false;
         OwpengramServer s = getServerForAccount(accountNum);
         if (s == null) {
             return false;

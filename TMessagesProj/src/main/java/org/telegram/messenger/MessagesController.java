@@ -743,13 +743,17 @@ public class MessagesController extends BaseController implements NotificationCe
     public boolean emailSignupEnabled;
 
     public boolean starsPurchaseAvailable() {
-        return !starsLocked;
+        return BuildVars.PREMIUM_ENABLED && !starsLocked;
+        /*return !starsLocked;*/
     }
     public boolean premiumFeaturesBlocked() {
-        return premiumLocked && !getUserConfig().isPremium();
+        return !BuildVars.PREMIUM_ENABLED || (premiumLocked && !getUserConfig().isPremium());
+        /*return premiumLocked && !getUserConfig().isPremium();*/
     }
     public boolean premiumPurchaseBlocked() {
-        return premiumLocked;
+
+        return !BuildVars.PREMIUM_ENABLED || premiumLocked;
+        /*return premiumLocked;*/
     }
 
     public List<String> directPaymentsCurrency = new ArrayList<>();
@@ -931,6 +935,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean isPremiumUser(TLRPC.User currentUser) {
+        if (!BuildVars.PREMIUM_ENABLED) return false;
         return currentUser != null && currentUser.premium && !isSupportUser(currentUser);
     }
 

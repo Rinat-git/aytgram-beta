@@ -132,7 +132,8 @@ public class UserConfig extends BaseController {
     }
 
     public static int getMaxAccountCount() {
-        return hasPremiumOnAccounts() ? 5 : 3;
+        return 5;
+        /*return hasPremiumOnAccounts() ? 5 : 3;*/
     }
 
     public int getNewMessageId() {
@@ -582,6 +583,7 @@ public class UserConfig extends BaseController {
     }
 
     public boolean isPremium() {
+        if (!BuildVars.PREMIUM_ENABLED) return false;
         TLRPC.User user = currentUser;
         if (user == null) {
             return false;

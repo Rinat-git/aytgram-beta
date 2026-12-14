@@ -2527,13 +2527,13 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                     }
                                     String url = data.toString();
                                     if (url.startsWith("tg:premium_offer") || url.startsWith("tg://premium_offer")) {
-                                        String finalUrl = url.replace("tg:premium_offer", "tg://premium_offer");
+/*                                        String finalUrl = url.replace("tg:premium_offer", "tg://premium_offer");
                                         AndroidUtilities.runOnUIThread(() -> {
                                         if (!actionBarLayout.getFragmentStack().isEmpty()) {
                                             BaseFragment fragment = actionBarLayout.getFragmentStack().get(0);
                                             Uri uri = Uri.parse(finalUrl);
                                             fragment.presentFragment(new PremiumPreviewFragment(uri.getQueryParameter("ref")));
-                                        }});
+                                        }});*/
                                     } else if (url.startsWith("tg:resolve") || url.startsWith("tg://resolve")) {
                                         url = url.replace("tg:resolve", "tg://telegram.org").replace("tg://resolve", "tg://telegram.org");
                                         data = Uri.parse(url);
@@ -2874,8 +2874,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                             open_settings = 8;
                                         } else if (url.contains("?disablelogs")) {
                                             open_settings = 9;
-                                        } else if (url.contains("premium_sms")) {
-                                            open_settings = 13;
+/*                                        } else if (url.contains("premium_sms")) {
+                                            open_settings = 13;*/
                                         } else if (url.contains("login_email")) {
                                             open_settings = 15;
                                         } else {
@@ -4531,7 +4531,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 } else if (!LaunchActivity.this.isFinishing()) {
                     PaymentFormActivity paymentFormActivity = null;
                     if (response instanceof TLRPC.TL_payments_paymentFormStars) {
-                        Runnable callback = navigateToPremiumGiftCallback;
+/*                        Runnable callback = navigateToPremiumGiftCallback;
                         navigateToPremiumGiftCallback = null;
                         StarsController.getInstance(currentAccount).openPaymentForm(null, invoiceSlug, (TLRPC.TL_payments_paymentFormStars) response, () -> {
                             try {
@@ -4543,7 +4543,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                             if (callback != null && "paid".equals(status)) {
                                 callback.run();
                             }
-                        });
+                        });*/
                         return;
                     } else if (response instanceof TLRPC.PaymentForm) {
                         TLRPC.PaymentForm form = (TLRPC.PaymentForm) response;
@@ -4554,7 +4554,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                     }
 
                     if (paymentFormActivity != null) {
-                        if (navigateToPremiumGiftCallback != null) {
+/*                        if (navigateToPremiumGiftCallback != null) {
                             Runnable callback = navigateToPremiumGiftCallback;
                             navigateToPremiumGiftCallback = null;
                             paymentFormActivity.setPaymentFormCallback(status -> {
@@ -4562,7 +4562,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                     callback.run();
                                 }
                             });
-                        }
+                        }*/
                         presentFragment(paymentFormActivity);
                     }
                 }
@@ -5039,10 +5039,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                 args.putString("botUser", botUser);
                                 isBot = true;
                             }
-                            if (navigateToPremiumBot) {
+/*                            if (navigateToPremiumBot) {
                                 navigateToPremiumBot = false;
                                 args.putBoolean("premium_bot", true);
-                            }
+                            }*/
                             if (messageId != null) {
                                 args.putInt("message_id", messageId);
                                 if (taskId != null) {
@@ -7720,7 +7720,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             } else if (reason == 2) {
                 SpannableStringBuilder span = SpannableStringBuilder.valueOf((String) args[1]);
                 String type = (String) args[2];
-                if (type.startsWith("PREMIUM_GIFT_SELF_REQUIRED_")) {
+/*                if (type.startsWith("PREMIUM_GIFT_SELF_REQUIRED_")) {
                     String msg = (String) args[1];
                     int start = msg.indexOf('*'), end = msg.indexOf('*', start + 1);
                     if (start != -1 && end != -1 && start != end) {
@@ -7738,14 +7738,14 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                             }
                         }, start, end - 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                     }
-                }
+                }*/
                 builder.setMessage(span);
                 if (type.startsWith("AUTH_KEY_DROP_")) {
                     builder.setPositiveButton(LocaleController.getString(R.string.Cancel), null);
                     builder.setNegativeButton(LocaleController.getString(R.string.LogOut), (dialog, which) -> MessagesController.getInstance(currentAccount).performLogout(2));
-                } else if (type.startsWith("PREMIUM_")) {
+/*                } else if (type.startsWith("PREMIUM_")) {
                     builder.setTitle(LocaleController.getString(R.string.TelegramPremium));
-                    builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
+                    builder.setPositiveButton(LocaleController.getString(R.string.OK), null);*/
                 } else {
                     builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
                 }
@@ -8166,7 +8166,14 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                         builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
                         fragment.showDialog(builder.create());
                     } else {
-                        fragment.showDialog(new LimitReachedBottomSheet(fragment, fragment.getParentActivity(), limitType, currentAccount, null));
+                        String sizeText = AndroidUtilities.formatFileSize(
+                                messagesController.uploadMaxFilePartsPremium * 512L * 1024L, true, true);
+                        AlertDialog.Builder builder = new AlertDialog.Builder(fragment.getParentActivity());
+                        builder.setTitle(LocaleController.getString(R.string.FileTooLarge));
+                        builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString("LimitReachedFileSizePremium", R.string.LimitReachedFileSizePremium, sizeText)));
+                        builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
+                        fragment.showDialog(builder.create());
+                        /*fragment.showDialog(new LimitReachedBottomSheet(fragment, fragment.getParentActivity(), limitType, currentAccount, null));*/
                     }
                 }
             }
