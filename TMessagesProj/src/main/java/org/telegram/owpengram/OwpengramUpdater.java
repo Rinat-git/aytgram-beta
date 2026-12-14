@@ -35,7 +35,7 @@ import java.util.regex.Pattern;
  */
 public final class OwpengramUpdater {
 
-    private static final String LATEST_RELEASE_URL = "https://api.github.com/repos/owpengram/owpengram-android-client/releases/latest";
+    private static final String LATEST_RELEASE_URL = "https://api.github.com/repos/Rinat-git/aytgram-beta/releases/latest";
     private static final long CHECK_INTERVAL_MS = 12L * 60 * 60 * 1000;
     private static final long PROMPT_INTERVAL_MS = 24L * 60 * 60 * 1000;
     private static final int MAX_RESPONSE_BYTES = 512 * 1024;

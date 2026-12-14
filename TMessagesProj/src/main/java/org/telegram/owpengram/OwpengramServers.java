@@ -37,7 +37,7 @@ public class OwpengramServers {
     // back into. This holds those cosmetic overrides, keyed by server id.
     private static final String KEY_BUILTIN_IDENTITY = "builtin_identity";
 
-    public static final String ID_OWPENGRAM = "owpengram";
+    public static final String ID_OWPENGRAM = "AytApp184";
     public static final String ID_TELEGRAM  = "telegram";
 
     /** Public repository of the OwpenGram server, opened from the settings entry. */
@@ -60,8 +60,18 @@ public class OwpengramServers {
         customServersChangedListeners.remove(listener);
     }
 
-    private static final String DEFAULT_HOST = "57.128.193.50";
-    private static final int    DEFAULT_PORT = 2398;
+    private static final String DEFAULT_HOST = "192.168.1.184";
+    private static final int    DEFAULT_PORT = 10443;
+
+    static final String SERVER184_RSA_KEY =
+            "-----BEGIN RSA PUBLIC KEY-----\n" +
+                    "MIIBCgKCAQEAqAU/zM6W2L0MjrqLTpvpGOPlJZv4FkODpsA1ldm0QTtUH51l+MTP\n"+
+                    "Pt65RM8P3lf0TyCapZ/E9g9VyLPYm2H5g1gmLPnjlm6JkNj+uLqZCUhXmxBM/M6d\n"+
+                    "BcCH3rRpUc/yIJ8OVgqNOdc4J9gYYx8tSs4ejIGV3hZYOijv0Ru/fMqOz4Ttk0za\n"+
+                    "1/Yx6h/vmwvnX52DrZtV3B75hsvlCtf30pzlvdVW6XBzwHPQnLPRxLU4Vc4CQuqe\n"+
+                    "AsN5zMpynNkpE9QPi8Q8Rzv4YjZJyHK6tXSn/B1Lm9afLP6Nm/DSVbmy7pCKyM9i\n"+
+                    "t7yi7s930bgFwUO+cMdyAz9CANhwEWqmhQIDAQAB\n"+
+                    "-----END RSA PUBLIC KEY-----";
 
     // OwpenGram's own production server RSA key.
     static final String OWPENGRAM_RSA_KEY =
@@ -93,15 +103,15 @@ public class OwpengramServers {
     public static OwpengramServer owpengramServer() {
         OwpengramServer s = new OwpengramServer();
         s.id                 = ID_OWPENGRAM;
-        s.name               = "OwpenGram";
-        s.description        = "This is a test OwpenGram server.";
+        s.name               = "Server184";
+        s.description        = "Test server AytApp";
         s.host               = DEFAULT_HOST;
         s.port               = DEFAULT_PORT;
         s.isOfficial         = true;
         s.isTelegram         = false;
         s.multiDc            = false;
         s.mainDcId           = 1;
-        s.rsaPublicKey       = OWPENGRAM_RSA_KEY;
+        s.rsaPublicKey       = SERVER184_RSA_KEY;
         s.rsaKeyFingerprint  = OWPENGRAM_RSA_FINGERPRINT;
         // Whatever the operator has since set on the server itself wins over
         // the shipped defaults -- see refreshServersInfo(). Only name,
@@ -130,8 +140,8 @@ public class OwpengramServers {
 
     public static List<OwpengramServer> listServers() {
         List<OwpengramServer> result = new ArrayList<>();
-        result.add(telegramServer());
         result.add(owpengramServer());
+        result.add(telegramServer());
         result.addAll(loadCustomServers());
         return result;
     }

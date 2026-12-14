@@ -580,6 +580,11 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
         return overScrollCoef;
     }
 
+    private CharSequence serverTitle() {
+        String name = org.telegram.owpengram.OwpengramServers.serverNameForAccount(currentAccount);
+        return !TextUtils.isEmpty(name) ? name : getString(R.string.AppName);
+    }
+
     public void updateItems(boolean animated, boolean force) {
         if ((currentState == TRANSITION_STATE || overscrollProgress != 0) && !force) {
             updateOnIdleState = true;
@@ -627,12 +632,10 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
                     currentTitle = str;
                 }
             } else {
-                currentTitle = menuItemsOffset < dp(50) ? null :
-                    LocaleController.getString(R.string.MyStory);
+                currentTitle = menuItemsOffset < dp(50) ? serverTitle() : LocaleController.getString(R.string.MyStory);
             }
         } else {
-            currentTitle = menuItemsOffset < dp(50) ? null :
-                LocaleController.formatPluralString("Stories", totalCount);
+            currentTitle = menuItemsOffset < dp(50) ? serverTitle() : LocaleController.formatPluralString("Stories", totalCount);
         }
 
         if (!hasOverlayText) {
@@ -1318,7 +1321,7 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
             titleView.setText(currentTitle, !LocaleController.isRTL);
         }
 
-        animatorHasTitleText.setValue(hasOverlayText, true);
+        animatorHasTitleText.setValue(hasOverlayText || !TextUtils.isEmpty(currentTitle), true);
         if (hasEllipsizedText) {
             ellipsizeSpanAnimator.addView(titleView);
         } else {
@@ -2223,22 +2226,18 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
 
     private void checkUi_titleVisibility() {
         final float progress = MathUtils.clamp(Math.min(collapsedProgress, collapsedProgress2), 0, 1);
-        final float titleVisibility = animatorHasTitleText.getFloatValue();
-        final float logoVisibility = 1f - titleVisibility;
-        final float titleAlpha = titleVisibility * progress;
-        final float logoAlpha = logoVisibility * progress;
 
         if (titleView != null) {
-            titleView.setAlpha(titleAlpha);
-            titleView.setVisibility(titleAlpha > 0 ? VISIBLE : GONE);
+            titleView.setAlpha(progress);
+            titleView.setVisibility(progress > 0 ? VISIBLE : GONE);
         }
         if (telegramLogoView != null) {
-            telegramLogoView.setAlpha(logoAlpha);
-            telegramLogoView.setVisibility(logoAlpha > 0 ? VISIBLE : GONE);
+            telegramLogoView.setAlpha(0f);
+            telegramLogoView.setVisibility(GONE);
         }
         if (emojiStatusView != null) {
-            emojiStatusView.setAlpha(logoAlpha);
-            emojiStatusView.setVisibility(logoAlpha > 0 ? VISIBLE : GONE);
+            emojiStatusView.setAlpha(0f);
+            emojiStatusView.setVisibility(GONE);
         }
         if (subtitleOverlayContainer != null) {
             subtitleOverlayContainer.setAlpha(progress);
