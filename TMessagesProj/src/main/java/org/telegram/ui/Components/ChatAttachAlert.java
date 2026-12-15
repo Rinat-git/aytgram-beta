@@ -91,6 +91,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.AnimationNotificationsLocker;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.Emoji;
@@ -4614,7 +4615,9 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
             return;
         }
         if (layout == todoLayout && !UserConfig.getInstance(currentAccount).isPremium()) {
-            new PremiumFeatureBottomSheet(baseFragment, PremiumPreviewFragment.PREMIUM_FEATURE_TODO, false).show();
+            if (BuildVars.PREMIUM_ENABLED) {
+                new PremiumFeatureBottomSheet(baseFragment, PremiumPreviewFragment.PREMIUM_FEATURE_TODO, false).show();
+            }
             return;
         }
 
@@ -6177,6 +6180,9 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
         }
 
         if (restrictEphemeralMessageTypes) {
+            if (!BuildVars.PREMIUM_ENABLED) {
+                todoEnabled = false;
+            }
             pollsEnabled = false;
             todoEnabled = false;
         }

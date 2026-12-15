@@ -3214,7 +3214,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         if (initialDialogsType == DIALOGS_TYPE_DEFAULT) {
             speedItem = menu.addItem(-47, R.drawable.avd_speed);
             AndroidUtilities.removeFromParent(speedItem);
-            speedItem.setOnClickListener(v -> showDialog(new PremiumFeatureBottomSheet(DialogsActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_DOWNLOAD_SPEED, true)));
+            speedItem.setOnClickListener(v -> { if (BuildVars.PREMIUM_ENABLED) showDialog(new PremiumFeatureBottomSheet(DialogsActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_DOWNLOAD_SPEED, true)); });
 
             fragmentSearchField.addAdditionalIcon(speedItem);
             fragmentSearchField.updateColors();
@@ -5929,7 +5929,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 MessagesController.getInstance(currentAccount).removeSuggestion(0, "SETUP_PASSKEY");
                 updateDialogsHint();
             });
-        } else if (folderId == 0 && communityId == 0 && getMessagesController().pendingSuggestions.contains("PREMIUM_GRACE")) {
+        } else if (BuildVars.PREMIUM_ENABLED && folderId == 0 && communityId == 0 && getMessagesController().pendingSuggestions.contains("PREMIUM_GRACE")) {
             dialogsHintCellVisible = true;
             dialogsHintCell.setOnClickListener(v -> {
                 Browser.openUrl(getContext(), getMessagesController().premiumManageSubscriptionUrl);
@@ -13163,6 +13163,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
     private void openStoriesRecorder() {
         if (!storiesEnabled) {
+            if (!BuildVars.PREMIUM_ENABLED) return;
             if (storyPremiumHint != null) {
                 if (storyPremiumHint.shown()) {
                     return;

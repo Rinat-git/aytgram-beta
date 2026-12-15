@@ -3949,8 +3949,10 @@ public class ChatActivity extends BaseFragment implements
                         selectedMessagesCanStarIds[a].clear();
                     }
                     if (messageObject != null && messageObject.isTodo()) {
-                        selectedObject = messageObject;
-                        processSelectedOption(OPTION_EDIT_TODO);
+                        if (BuildVars.PREMIUM_ENABLED) {
+                            selectedObject = messageObject;
+                            processSelectedOption(OPTION_EDIT_TODO);
+                        }
                     } else {
                         startEditingMessageObject(messageObject);
                     }
@@ -7346,7 +7348,7 @@ public class ChatActivity extends BaseFragment implements
             }
             if (object instanceof QuickRepliesController.QuickReply) {
                 if (!getUserConfig().isPremium()) {
-                    showDialog(new PremiumFeatureBottomSheet(this, getContext(), currentAccount, true, PremiumPreviewFragment.PREMIUM_FEATURE_BUSINESS_QUICK_REPLIES, false, null));
+                    if (BuildVars.PREMIUM_ENABLED) { showDialog(new PremiumFeatureBottomSheet(this, getContext(), currentAccount, true, PremiumPreviewFragment.PREMIUM_FEATURE_BUSINESS_QUICK_REPLIES, false, null));}
                     return;
                 }
                 AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialog_id, Math.max(1, ((QuickRepliesController.QuickReply) object).getMessagesCount()), payStars -> {
@@ -8427,7 +8429,7 @@ public class ChatActivity extends BaseFragment implements
         });
         bottomChannelButtonsLayout.setButtonOnClickListener(ChatActivityChannelButtonsLayout.BUTTON_GIFT, v -> {
             HintsController.Hint.ChannelGiftHint.doNotShowAgain();
-            showDialog(new GiftSheet(getContext(), currentAccount, getDialogId(), null, null));
+            if (BuildVars.PREMIUM_ENABLED) { showDialog(new GiftSheet(getContext(), currentAccount, getDialogId(), null, null)); }
         });
         bottomChannelButtonsLayout.setButtonOnClickListener(ChatActivityChannelButtonsLayout.BUTTON_DIRECT, v -> {
             HintsController.Hint.ChannelSuggestHint.doNotShowAgain();
@@ -10900,7 +10902,7 @@ public class ChatActivity extends BaseFragment implements
             public void onReactionClicked(View view, ReactionsLayoutInBubble.VisibleReaction visibleReaction, boolean longpress, boolean addToRecent) {
                 if (tagSelector == null) return;
                 if (getDialogId() == getUserConfig().getClientUserId() && !getUserConfig().isPremium()) {
-                    new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true).show();
+                    if (BuildVars.PREMIUM_ENABLED) { new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true).show(); }
                     clearSelectionMode(false);
                     return;
                 }
@@ -14005,6 +14007,7 @@ public class ChatActivity extends BaseFragment implements
     }
 
     public boolean showEmojiHint() {
+        if (!BuildVars.PREMIUM_ENABLED) return false;
         if (chatActivityEnterView == null || chatActivityEnterView.getVisibility() != View.VISIBLE) {
             return false;
         }
@@ -28646,7 +28649,7 @@ public class ChatActivity extends BaseFragment implements
                         } else {
                             bottomOverlayChatText.setText(LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(currentChat) ? R.string.ChannelJoinNoCaps : R.string.GroupJoinNoCaps));
                             bottomOverlayChatText.setEnabled(true);
-                            showGiftButton = chatInfo != null && chatInfo.stargifts_available;
+                            showGiftButton = BuildVars.PREMIUM_ENABLED && chatInfo != null && chatInfo.stargifts_available;
                             showSuggestButton = currentChat.broadcast_messages_allowed && currentChat.linked_monoforum_id != 0;
                             accentTextButton = true;
                         }
@@ -28666,7 +28669,7 @@ public class ChatActivity extends BaseFragment implements
                         bottomOverlayChatText.setEnabled(true);
                     }
                     showBottomOverlayProgress(false, bottomOverlayProgress.getTag() != null);
-                    showGiftButton = chatInfo != null && chatInfo.stargifts_available;
+                    showGiftButton = BuildVars.PREMIUM_ENABLED && chatInfo != null && chatInfo.stargifts_available;
                     showSuggestButton = currentChat.broadcast_messages_allowed && currentChat.linked_monoforum_id != 0;
                 } else if (forumTopic != null && forumTopic.closed) {
                     if (!ChatObject.canManageTopic(currentAccount, currentChat, forumTopic)) {
@@ -30147,7 +30150,7 @@ public class ChatActivity extends BaseFragment implements
                                         .show();
                                 getMessagesController().disableAds(true);
                             } else {
-                                showDialog(new PremiumFeatureBottomSheet(this, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true));
+                                if (BuildVars.PREMIUM_ENABLED) {showDialog(new PremiumFeatureBottomSheet(this, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true));}
                             }
                         });
                         o.setGravity(Gravity.RIGHT).show();
@@ -30161,7 +30164,7 @@ public class ChatActivity extends BaseFragment implements
                                 .show();
                         getMessagesController().disableAds(true);
                     } else {
-                        showDialog(new PremiumFeatureBottomSheet(this, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true));
+                        if (BuildVars.PREMIUM_ENABLED) {showDialog(new PremiumFeatureBottomSheet(this, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true));}
                     }
                 });
             }
@@ -33047,12 +33050,12 @@ public class ChatActivity extends BaseFragment implements
                 if (tags) {
                     reactionsLayout.setHint(getUserConfig().isPremium() ? LocaleController.getString(R.string.SavedTagReactionsHint2) : AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.SavedTagReactionsPremiumHint), Theme.key_windowBackgroundWhiteBlueText2, 0, () -> {
                         closeMenu(false);
-                        PremiumFeatureBottomSheet sheet = new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true);
+                        if (BuildVars.PREMIUM_ENABLED) {PremiumFeatureBottomSheet sheet = new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true);
                         sheet.setDimBehind(false);
                         sheet.setOnHideListener(d -> {
                             dimBehindView(false);
                         });
-                        sheet.show();
+                        sheet.show();}
                     }));
                 }
                 if (isReactionsAvailable && (!tags || !getMessagesController().premiumFeaturesBlocked())) {
@@ -33606,7 +33609,7 @@ public class ChatActivity extends BaseFragment implements
                 greetingsViewContainer.setPremiumLock(!getUserConfig().isPremium(), AndroidUtilities.replaceTags(formatString(getMessagesController().premiumFeaturesBlocked() ? R.string.MessageLockedPremiumLocked : R.string.MessageLockedPremium, DialogObject.getShortName(dialog_id))), LocaleController.getString(R.string.MessagePremiumUnlock), v -> {
                     BaseFragment fragment = LaunchActivity.getLastFragment();
                     if (fragment != null) {
-                        fragment.presentFragment(new PremiumPreviewFragment("contact"));
+                        if (BuildVars.PREMIUM_ENABLED) {fragment.presentFragment(new PremiumPreviewFragment("contact"));}
                     }
                 });
             } else if (userInfo != null && userInfo.send_paid_messages_stars > 0) {
@@ -33677,7 +33680,7 @@ public class ChatActivity extends BaseFragment implements
             };
             ScaleStateListAnimator.apply(greetingsInfo, .02f, 1.2f);
             greetingsInfo.setOnClickListener(v -> {
-                showDialog(new PremiumFeatureBottomSheet(this, PremiumPreviewFragment.PREMIUM_FEATURE_BUSINESS, true));
+                if (BuildVars.PREMIUM_ENABLED) {showDialog(new PremiumFeatureBottomSheet(this, PremiumPreviewFragment.PREMIUM_FEATURE_BUSINESS, true));}
             });
         }
         if (greetingsInfo == null) return;
@@ -33716,7 +33719,7 @@ public class ChatActivity extends BaseFragment implements
     Runnable updateReactionRunnable;
 
     private void showMultipleReactionsPromo(View cell, ReactionsLayoutInBubble.VisibleReaction visibleReaction, int currentChosenReactions) {
-        if (SharedConfig.multipleReactionsPromoShowed || cell == null || visibleReaction == null || getUserConfig().isPremium()) {
+        if (SharedConfig.multipleReactionsPromoShowed || cell == null || visibleReaction == null || getUserConfig().isPremium() || !BuildVars.PREMIUM_ENABLED) {
             return;
         }
         if (currentChosenReactions == 1) {
@@ -33804,7 +33807,7 @@ public class ChatActivity extends BaseFragment implements
         }
 
         if (getDialogId() == getUserConfig().getClientUserId() && !getUserConfig().isPremium() && primaryMessage.messageOwner != null && (primaryMessage.messageOwner.reactions == null || (primaryMessage.messageOwner.reactions.reactions_as_tags || primaryMessage.messageOwner.reactions.results.isEmpty()))) {
-            new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true).show();
+            if (BuildVars.PREMIUM_ENABLED) { new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true).show();}
             return;
         }
 
@@ -34737,7 +34740,7 @@ public class ChatActivity extends BaseFragment implements
                 break;
             }
             case OPTION_GIFT: {
-                showDialog(new GiftSheet(getContext(), currentAccount, getDialogId(), null, null));
+                if (BuildVars.PREMIUM_ENABLED) {showDialog(new GiftSheet(getContext(), currentAccount, getDialogId(), null, null));}
                 break;
             }
             case OPTION_SEND_MONEY: {
@@ -35000,7 +35003,9 @@ public class ChatActivity extends BaseFragment implements
             case OPTION_EDIT_TODO:
             case OPTION_ADD_TO_TODO: {
                 if (!getUserConfig().isPremium()) {
-                    showDialog(new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_TODO, false));
+                    if (BuildVars.PREMIUM_ENABLED) {
+                        showDialog(new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_TODO, false));
+                    }
                 } else {
                     final MessageObject object = selectedObject;
                     final boolean adding = option == OPTION_ADD_TO_TODO;
@@ -35312,7 +35317,7 @@ public class ChatActivity extends BaseFragment implements
             removeFromSponsored(selectedObject);
             removeMessageWithThanos(selectedObject);
         } else {
-            showDialog(new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true));
+            if (BuildVars.PREMIUM_ENABLED) {showDialog(new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true));}
         }
     }
 
@@ -38030,6 +38035,7 @@ public class ChatActivity extends BaseFragment implements
                 ((ChatActionCell) view).setDelegate(new ChatActionCell.ChatActionCellDelegate() {
                     @Override
                     public void didOpenPremiumGift(ChatActionCell cell, TLRPC.TL_premiumGiftOption giftOption, String slug, boolean animateConfetti) {
+                        if (!BuildVars.PREMIUM_ENABLED) return;
                         if (slug != null) {
                             initGiftProgressDialog(cell);
                             PremiumPreviewGiftLinkBottomSheet.show(slug, progressDialogCurrent);
@@ -40580,6 +40586,7 @@ public class ChatActivity extends BaseFragment implements
                 Browser.openUrl(getContext(), "https://" + getMessagesController().linkPrefix + "/nft/" + giftSlug);
                 return;
             }
+            if (!BuildVars.PREMIUM_ENABLED) return;
             PremiumPreviewBottomSheet premiumPreviewBottomSheet = new PremiumPreviewBottomSheet(ChatActivity.this, currentAccount, user, themeDelegate);
             int[] coords = new int[2];
             cell.getLocationOnScreen(coords);
@@ -41101,11 +41108,13 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void needShowPremiumFeatures(String source) {
+            if (!BuildVars.PREMIUM_ENABLED) return;
             presentFragment(new PremiumPreviewFragment(source));
         }
 
         @Override
         public void needShowPremiumBulletin(int type) {
+            if (!BuildVars.PREMIUM_ENABLED) return;
             if (type == 0) {
                 checkTopUndoView();
                 if (topUndoView == null) {
@@ -41598,7 +41607,7 @@ public class ChatActivity extends BaseFragment implements
             } else if (!getUserConfig().isPremium()) {
                 BulletinFactory.of(ChatActivity.this)
                     .createSimpleBulletin(R.raw.star_premium_2, AndroidUtilities.premiumText(getString(R.string.TodoPremiumRequired), () -> {
-                        showDialog(new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_TODO, false));
+                        if (BuildVars.PREMIUM_ENABLED) showDialog(new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_TODO, false));
                     }))
                     .show(true);
                 return false;
@@ -41673,7 +41682,7 @@ public class ChatActivity extends BaseFragment implements
                 BulletinFactory.of(ChatActivity.this).createSimpleBulletin(
                     R.raw.star_premium_2,
                     AndroidUtilities.replaceSingleTag(formatPluralStringComma("UnlockSimilarChannelsPremium", getMessagesController().recommendedChannelsLimitPremium), () -> {
-                        presentFragment(new PremiumPreviewFragment("similar_channels"));
+                        if (BuildVars.PREMIUM_ENABLED) {presentFragment(new PremiumPreviewFragment("similar_channels"));}
                     })
                 ).show();
             }
@@ -45112,6 +45121,7 @@ public class ChatActivity extends BaseFragment implements
     }
 
     public void showPremiumFloodWaitBulletin(final boolean isUpload) {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         final long now = System.currentTimeMillis();
         if (now - ConnectionsManager.lastPremiumFloodWaitShown < 1000L * MessagesController.getInstance(currentAccount).uploadPremiumSpeedupNotifyPeriod) {
             return;
@@ -45884,7 +45894,7 @@ public class ChatActivity extends BaseFragment implements
         }
 
         if (chatInfo != null) {
-            final boolean giftUpdate = (chatInfo.stargifts_available)
+            final boolean giftUpdate = (BuildVars.PREMIUM_ENABLED && chatInfo.stargifts_available)
                 != (bottomChannelButtonsLayout != null && bottomChannelButtonsLayout.isButtonVisible(ChatActivityChannelButtonsLayout.BUTTON_GIFT));
 
             final boolean suggestUpdate = (currentChat != null && currentChat.broadcast_messages_allowed && currentChat.linked_monoforum_id != 0)
@@ -45928,7 +45938,7 @@ public class ChatActivity extends BaseFragment implements
         if (messageObject == null) return;
         if (getUserConfig().getClientUserId() == getDialogId() && messageObject.areTags() && !getUserConfig().isPremium()) {
             if (longpress) return;
-            new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true).show();
+            if (BuildVars.PREMIUM_ENABLED) {new PremiumFeatureBottomSheet(ChatActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true).show();}
             return;
         }
         if (longpress && reaction.reaction instanceof TLRPC.TL_reactionPaid) {
@@ -46684,7 +46694,7 @@ public class ChatActivity extends BaseFragment implements
                                     options.add(OPTION_STOP_POLL_OR_QUIZ);
                                     icons.add(R.drawable.msg_pollstop);
                                 }
-                            } else if (media instanceof TLRPC.TL_messageMediaToDo) {
+                            } else if (BuildVars.PREMIUM_ENABLED && media instanceof TLRPC.TL_messageMediaToDo) {
                                 if (message.canEditMessage(currentChat)) {
                                     items.add(getString(R.string.EditToDo));
                                     options.add(OPTION_EDIT_TODO);

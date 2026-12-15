@@ -8,6 +8,7 @@
 
 package org.telegram.ui;
 
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
@@ -216,7 +217,7 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
                         args.putInt("chatAddType", 2);
                     }
                     if (isAlwaysShare && rulesType == PrivacyControlActivity.PRIVACY_RULES_TYPE_INVITE) {
-                        args.putBoolean("allowPremium", true);
+                        if (BuildVars.PREMIUM_ENABLED) args.putBoolean("allowPremium", true);
                     } else if (rulesType == PrivacyControlActivity.PRIVACY_RULES_TYPE_GIFTS) {
                         args.putBoolean("allowMiniapps", true);
                     }

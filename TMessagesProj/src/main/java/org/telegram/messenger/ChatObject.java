@@ -137,6 +137,7 @@ public class ChatObject {
     }
 
     public static boolean isPossibleRemoveChatRestrictionsByBoosts(TLRPC.Chat chat) {
+        if (!BuildVars.PREMIUM_ENABLED) return false;
         if (chat != null) {
             TLRPC.ChatFull chatFull = MessagesController.getInstance(UserConfig.selectedAccount).getChatFull(chat.id);
             return isPossibleRemoveChatRestrictionsByBoosts(chatFull);
@@ -2096,6 +2097,7 @@ public class ChatObject {
     }
 
     public static boolean isBoostSupported(TLRPC.Chat chat) {
+        if (!BuildVars.PREMIUM_ENABLED) return false;
         return (isChannelAndNotMegaGroup(chat) || isMegagroup(chat)) && !isMonoForum(chat) && !false;
     }
 

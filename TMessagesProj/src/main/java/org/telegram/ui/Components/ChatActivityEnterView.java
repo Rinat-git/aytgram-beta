@@ -7356,7 +7356,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         if (richDraftActive && !UserConfig.getInstance(currentAccount).isPremium()) {
             RichEditor.openConversionSheet(getContext(), this::openRichEditorWithoutFormatting, () -> {
                 if (parentFragment != null) {
-                    parentFragment.showDialog(new PremiumFeatureBottomSheet(parentFragment, PremiumPreviewFragment.PREMIUM_FEATURE_RICH_EDITOR, true));
+                    if (BuildVars.PREMIUM_ENABLED) parentFragment.showDialog(new PremiumFeatureBottomSheet(parentFragment, PremiumPreviewFragment.PREMIUM_FEATURE_RICH_EDITOR, true));
                 }
             }, resourcesProvider);
             return true;
@@ -7652,9 +7652,9 @@ public class ChatActivityEnterView extends FrameLayout implements
                                     getString("PremiumMore", R.string.PremiumMore),
                                     () -> {
                                         if (parentFragment != null) {
-                                            new PremiumFeatureBottomSheet(parentFragment, PremiumPreviewFragment.PREMIUM_FEATURE_ANIMATED_EMOJI, false).show();
+                                            if (BuildVars.PREMIUM_ENABLED) new PremiumFeatureBottomSheet(parentFragment, PremiumPreviewFragment.PREMIUM_FEATURE_ANIMATED_EMOJI, false).show();
                                         } else if (parentFragment.getContext() instanceof LaunchActivity) {
-                                            ((LaunchActivity) parentFragment.getContext()).presentFragment(new PremiumPreviewFragment(null));
+                                            if (BuildVars.PREMIUM_ENABLED) ((LaunchActivity) parentFragment.getContext()).presentFragment(new PremiumPreviewFragment(null));
                                         }
                                     }
                                 ).show();
@@ -7673,7 +7673,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         }
         BulletinFactory.of(parentFragment).createCaptionLimitBulletin(MessagesController.getInstance(currentAccount).captionLengthLimitPremium, () -> {
             if (parentFragment != null) {
-                parentFragment.presentFragment(new PremiumPreviewFragment("caption_limit"));
+                if (BuildVars.PREMIUM_ENABLED) parentFragment.presentFragment(new PremiumPreviewFragment("caption_limit"));
             }
         }).show();
     }
@@ -10950,7 +10950,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             }
             emojiButton.setVisibility(View.GONE);
             deleteRichDraftButton.setVisibility(View.VISIBLE);
-            sendButton.setLocked(!UserConfig.getInstance(currentAccount).isPremium());
+            sendButton.setLocked(BuildVars.PREMIUM_ENABLED && !UserConfig.getInstance(currentAccount).isPremium());
         } else {
             richDraftPreview.setVisibility(View.GONE);
             if (messageEditText != null) {
@@ -12107,6 +12107,7 @@ public class ChatActivityEnterView extends FrameLayout implements
 
             @Override
             public void onAnimatedEmojiUnlockClick() {
+                if (!BuildVars.PREMIUM_ENABLED) return;
                 BaseFragment fragment = parentFragment;
                 if (fragment == null) {
                     fragment = getLastFragment();
@@ -13813,7 +13814,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             updateGiftButton(true);
         } else if (id == NotificationCenter.currentUserPremiumStatusChanged) {
             if (richDraftActive && sendButton != null) {
-                sendButton.setLocked(!UserConfig.getInstance(currentAccount).isPremium());
+                sendButton.setLocked(BuildVars.PREMIUM_ENABLED && !UserConfig.getInstance(currentAccount).isPremium());
             }
         }
     }

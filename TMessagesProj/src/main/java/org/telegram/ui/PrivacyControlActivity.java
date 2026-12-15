@@ -47,6 +47,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BotWebViewVibrationEffect;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.ContactsController;
 import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.FileLoader;
@@ -737,7 +738,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
                 args.putBoolean(position == neverShareRow ? "isNeverShare" : "isAlwaysShare", true);
                 args.putInt("chatAddType", rulesType != PRIVACY_RULES_TYPE_LASTSEEN ? 1 : 0);
                 if (position == alwaysShareRow && rulesType == PRIVACY_RULES_TYPE_INVITE) {
-                    args.putBoolean("allowPremium", true);
+                    if (BuildVars.PREMIUM_ENABLED) args.putBoolean("allowPremium", true);
                 }
                 final boolean allowMiniapps;
                 if (rulesType == PRIVACY_RULES_TYPE_GIFTS) {
