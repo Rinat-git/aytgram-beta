@@ -33,6 +33,7 @@ public class ChannelBoostsController {
     }
 
     public void getBoostsStats(long dialogId, Utilities.Callback<TL_stories.TL_premium_boostsStatus> consumer) {
+        if (!BuildVars.PREMIUM_ENABLED) { if (consumer != null) consumer.run(null); return; }
         TL_stories.TL_premium_getBoostsStatus req = new TL_stories.TL_premium_getBoostsStatus();
         req.peer = messagesController.getInputPeer(dialogId);
         connectionsManager.sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
@@ -63,6 +64,7 @@ public class ChannelBoostsController {
     }
 
     public void userCanBoostChannel(long dialogId, TL_stories.TL_premium_boostsStatus boostsStatus, Utilities.Callback<CanApplyBoost> consumer) {
+        if (true) return;
         CanApplyBoost canApplyBoost = new CanApplyBoost();
         canApplyBoost.currentPeer = messagesController.getPeer(dialogId);
         canApplyBoost.currentDialogId = dialogId;
@@ -83,6 +85,7 @@ public class ChannelBoostsController {
     }
 
     public void applyBoost(long dialogId, int slot, Utilities.Callback<TL_stories.TL_premium_myBoosts> onDone, Utilities.Callback<TLRPC.TL_error> onError) {
+        if (true) return;
         BoostRepository.applyBoost(-dialogId, Arrays.asList(slot), onDone, onError);
     }
 

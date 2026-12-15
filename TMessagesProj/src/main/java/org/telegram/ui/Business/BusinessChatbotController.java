@@ -1,6 +1,7 @@
 package org.telegram.ui.Business;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.UserConfig;
@@ -47,6 +48,10 @@ public class BusinessChatbotController {
     }
 
     public void load(Utilities.Callback<TL_account.connectedBots> callback) {
+        if (!BuildVars.PREMIUM_ENABLED) {
+            if (callback != null) callback.run(null);
+            return;
+        }
         if (callback != null) callbacks.add(callback);
         if (loading) return;
         if (System.currentTimeMillis() - lastTime > 1000 * 60 || !loaded) {

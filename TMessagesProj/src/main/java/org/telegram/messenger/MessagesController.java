@@ -7267,6 +7267,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public long getSendPaidMessagesStars(long did) {
+        if (!BuildVars.PREMIUM_ENABLED) return 0;
         if (did > 0) {
             if (did == getUserConfig().getClientUserId()) {
                 return 0;
@@ -24871,6 +24872,7 @@ public class MessagesController extends BaseController implements NotificationCe
 
     private boolean loadingArePaidReactionsAnonymous;
     public Long getPaidReactionsDialogId() {
+        if (!BuildVars.PREMIUM_ENABLED) return null;
         if (paidReactionsPrivacy == null && !loadingArePaidReactionsAnonymous) {
             loadingArePaidReactionsAnonymous = true;
             getConnectionsManager().sendRequest(new TLRPC.TL_messages_getPaidReactionPrivacy(), null);

@@ -113,6 +113,7 @@ public class ReactionsUtils {
     }
 
     public static void showLimitReachedDialogForReactions(long dialogId, int lvl, TL_stories.TL_premium_boostsStatus boostsStatus) {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         BaseFragment fragment = LaunchActivity.getLastFragment();
         if (fragment == null || boostsStatus == null) {
             return;

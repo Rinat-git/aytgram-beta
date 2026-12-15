@@ -701,7 +701,7 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
             boostLayout.listView.setCaptureSectionsDecoratorAllowed(true);
             glassEngine.addScrolledView(boostLayout.listView);
         }
-        if (hasMonetization) {
+        if (BuildVars.PREMIUM_ENABLED && hasMonetization) {
             monetizationLayout = new ChannelMonetizationLayout(getContext(), StatisticActivity.this, currentAccount, -chatId, getResourceProvider(), glassEngine, ChatObject.isChannelAndNotMegaGroup(currentChat) && chatFull.can_view_revenue, chatFull.can_view_stars_revenue);
             monetizationLayout.listView.setCaptureSectionsDecoratorAllowed(true);
         }

@@ -3840,7 +3840,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                 progressDialog.dismiss();
                 loadedOptions = BoostRepository.filterGiftOptions(loadedOptions, 1);
                 loadedOptions = BoostRepository.filterGiftOptionsByBilling(loadedOptions);
-                new GiftSheet(getContext(), currentAccount, user.id, loadedOptions, null).setBirthday(birthday).show();
+                if (BuildVars.PREMIUM_ENABLED) new GiftSheet(getContext(), currentAccount, user.id, loadedOptions, null).setBirthday(birthday).show();
             });
             progressDialog.setOnCancelListener(di -> {
                 parentFragment.getConnectionsManager().cancelRequest(reqId, true);

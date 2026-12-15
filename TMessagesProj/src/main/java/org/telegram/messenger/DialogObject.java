@@ -520,6 +520,7 @@ public class DialogObject {
     }
 
     public static long getMessagesStarsPrice(TL_account.RequirementToContact value) {
+        if (!BuildVars.PREMIUM_ENABLED) return 0;
         if (value instanceof TL_account.requirementToContactPaidMessages) {
             return ((TL_account.requirementToContactPaidMessages) value).stars_amount;
         }

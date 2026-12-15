@@ -1694,10 +1694,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     @SuppressLint("Range")
     private boolean handleIntent(Intent intent, boolean isNew, boolean restore, boolean fromPassword, Browser.Progress progress, boolean rebuildFragments, boolean openedTelegram) {
-        if (GiftInfoBottomSheet.handleIntent(intent, progress)) {
+        if (BuildVars.PREMIUM_ENABLED && GiftInfoBottomSheet.handleIntent(intent, progress)) {
             return true;
         }
-        if (UserSelectorBottomSheet.handleIntent(intent, progress)) {
+        if (BuildVars.PREMIUM_ENABLED && UserSelectorBottomSheet.handleIntent(intent, progress)) {
             return true;
         }
         if (AndroidUtilities.handleProxyIntent(this, intent, true)) {
@@ -2964,20 +2964,24 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                             FileLog.e(e);
                                         }
                                         String purpose = data.getQueryParameter("purpose");
-                                        StarsController.getInstance(intentAccount[0]).showStarsTopup(this, balance, purpose);
+                                        if (BuildVars.PREMIUM_ENABLED) StarsController.getInstance(intentAccount[0]).showStarsTopup(this, balance, purpose);
                                     } else if (url.startsWith("tg:ton") || url.startsWith("tg://ton")) {
                                         if (progress != null) {
                                             progress.end();
                                         }
-                                        presentFragment(new TONIntroActivity());
+                                        if (BuildVars.PREMIUM_ENABLED) presentFragment(new TONIntroActivity());
                                         return pushOpened;
                                     } else if (url.startsWith("tg:stars") || url.startsWith("tg://stars")) {
                                         if (progress != null) {
                                             progress.end();
                                         }
-                                        presentFragment(new StarsIntroActivity());
+                                        if (BuildVars.PREMIUM_ENABLED) presentFragment(new StarsIntroActivity());
                                         return pushOpened;
                                     } else if (url.startsWith("tg:send_gift") || url.startsWith("tg://send_gift")) {
+                                        if (!BuildVars.PREMIUM_ENABLED) {
+                                            if (progress != null) progress.end();
+                                            return pushOpened;
+                                        }
                                         String toParam = data.getQueryParameter("to");
                                         if (toParam != null && toParam.startsWith("@")) {
                                             toParam = toParam.substring(1);
@@ -4335,6 +4339,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         boolean openDirect,
         byte[] pollOptionId
     ) {
+        if (!BuildVars.PREMIUM_ENABLED && (uniqueGiftSlug != null || auctionSlug != null || stargiftPreviewSlug != null || isBoost)) {
+            if (progress != null) progress.end();
+            return;
+        }
         if (state == 0 && ChatActivity.SCROLL_DEBUG_DELAY && progress != null) {
             Runnable runnable = () -> runLinkRequest(intentAccount, username, group, sticker, emoji, botUser, botChat, botChannel, botChatAdminParams, message, contactToken, folderSlug, text, hasUrl, messageId, channelId, threadId, commentId, game, auth, lang, unsupportedUrl, code, loginToken, wallPaper, inputInvoiceSlug, uniqueGiftSlug, theme, voicechat, videochat, livestream, 1, videoTimestamp, setAsAttachBot, attachMenuBotToOpen, attachMenuBotChoose, botAppMaybe, botAppStartParam, progress, forceNotInternalForApps, storyId, liveStory, storyAlbumId, giftCollectionId, auctionSlug, stargiftPreviewSlug, isBoost, chatLinkSlug, botCompact, botFullscreen, openedTelegram, openProfile, forceRequest, referrer, taskId, openDirect, pollOptionId);
             progress.init();
@@ -6008,6 +6016,11 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     private void processBoostDialog(Long peerId, Runnable dismissLoading, Browser.Progress progress) {
+        if (!BuildVars.PREMIUM_ENABLED) {
+            if (dismissLoading != null) dismissLoading.run();
+            if (progress != null) progress.end();
+            return;
+        }
         processBoostDialog(peerId, dismissLoading, progress, null);
     }
 

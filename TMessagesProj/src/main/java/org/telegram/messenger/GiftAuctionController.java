@@ -35,6 +35,7 @@ public class GiftAuctionController extends BaseController {
 
     private boolean wasRequestedActiveAuctions;
     public boolean hasActiveAuctions() {
+        if (!BuildVars.PREMIUM_ENABLED) return false;
         if (!wasRequestedActiveAuctions && getMessagesController().giftAuctionUpdateWasRecently()) {
             wasRequestedActiveAuctions = true;
             requestUserAuctions();
@@ -307,6 +308,7 @@ public class GiftAuctionController extends BaseController {
     }
 
     public void requestUserAuctions() {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         final TL_payments.TL_getStarGiftActiveAuctions req = new TL_payments.TL_getStarGiftActiveAuctions();
         req.hash = calculateUserAuctionsHash();
 

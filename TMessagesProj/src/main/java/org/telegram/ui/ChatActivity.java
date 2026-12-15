@@ -29975,7 +29975,7 @@ public class ChatActivity extends BaseFragment implements
             }
         } else {
             showCost = preferences.getLong("dialog_bar_paying_" + did, 0L);
-            if (showCost <= 0 && userInfo != null && userInfo.settings != null && userInfo.settings.charge_paid_message_stars > 0) {
+            if (showCost <= 0 && BuildVars.PREMIUM_ENABLED && userInfo != null && userInfo.settings != null && userInfo.settings.charge_paid_message_stars > 0) {
                 showCost = userInfo.settings.charge_paid_message_stars;
             }
         }
@@ -31945,7 +31945,7 @@ public class ChatActivity extends BaseFragment implements
                         && !availableReacts.isEmpty()
                         && (chatInfo != null && (
                             !(chatInfo.available_reactions instanceof TLRPC.TL_chatReactionsNone)
-                            || chatInfo.paid_reactions_available)
+                            || (BuildVars.PREMIUM_ENABLED && chatInfo.paid_reactions_available))
                         );
                 }
             } else {
@@ -31957,7 +31957,7 @@ public class ChatActivity extends BaseFragment implements
                     && !message.isSecretMedia()
                     && (chatInfo != null && (
                         !(chatInfo.available_reactions instanceof TLRPC.TL_chatReactionsNone)
-                        || chatInfo.paid_reactions_available)
+                        || (BuildVars.PREMIUM_ENABLED && chatInfo.paid_reactions_available))
                         || (chatInfo == null && !ChatObject.isChannel(currentChat))
                         || currentUser != null
                         || ChatObject.isMonoForum(currentChat)
@@ -34731,7 +34731,7 @@ public class ChatActivity extends BaseFragment implements
             case OPTION_EDIT_PRICE: {
                 final MessageObject msg = selectedObject;
                 TLRPC.TL_messageMediaPaidMedia paidMedia = (TLRPC.TL_messageMediaPaidMedia) selectedObject.messageOwner.media;
-                StarsIntroActivity.showMediaPriceSheet(getContext(), paidMedia.stars_amount, false, (stars, done) -> {
+                if (BuildVars.PREMIUM_ENABLED) StarsIntroActivity.showMediaPriceSheet(getContext(), paidMedia.stars_amount, false, (stars, done) -> {
                     StarsController.getInstance(currentAccount).updateMediaPrice(msg, stars, done);
                 }, themeDelegate);
                 selectedObject = null;
@@ -43881,11 +43881,11 @@ public class ChatActivity extends BaseFragment implements
         if (currentChat != null) {
             if (ChatObject.isMegagroup(currentChat)) {
                 if (ChatObject.hasAdminRights(currentChat)) {
-                    presentFragment(new GroupColorActivity(getDialogId()).setOnApplied(ChatActivity.this));
+                    if (BuildVars.PREMIUM_ENABLED) presentFragment(new GroupColorActivity(getDialogId()).setOnApplied(ChatActivity.this));
                 }
             } else {
                 if (ChatObject.canChangeChatInfo(currentChat)) {
-                    presentFragment(new ChannelColorActivity(getDialogId()).setOnApplied(ChatActivity.this));
+                    if (BuildVars.PREMIUM_ENABLED) presentFragment(new ChannelColorActivity(getDialogId()).setOnApplied(ChatActivity.this));
                 }
             }
             return;
@@ -45883,7 +45883,7 @@ public class ChatActivity extends BaseFragment implements
     }
 
     private void gotChatInfo() {
-        if (chatInfo != null && chatInfo.paid_reactions_available) {
+        if (BuildVars.PREMIUM_ENABLED && chatInfo != null && chatInfo.paid_reactions_available) {
             getMessagesController().getPaidReactionsDialogId();
             if (!StarsController.getInstance(currentAccount).balanceAvailable()) {
                 StarsController.getInstance(currentAccount).getBalance();

@@ -8,6 +8,7 @@ import android.text.TextUtils;
 import androidx.annotation.NonNull;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
@@ -105,11 +106,13 @@ public class BotStarsController {
     }
 
     public void preloadStarsStats(long did) {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         Long lastLoaded = lastLoadedBotStarsStats.get(did);
         getStarsRevenueStats(did, lastLoaded == null || System.currentTimeMillis() - lastLoaded > 1000 * 30);
     }
 
     public void preloadTonStats(long did) {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         Long lastLoaded = lastLoadedTonStats.get(did);
         getTONRevenueStats(did, lastLoaded == null || System.currentTimeMillis() - lastLoaded > 1000 * 30);
     }
@@ -235,6 +238,7 @@ public class BotStarsController {
     }
 
     public void loadTransactions(long did, int type) {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         final TransactionsState state = getTransactionsState(did);
         if (state.loading[type] || state.endReached[type]) {
             return;
@@ -556,6 +560,7 @@ public class BotStarsController {
     public ArrayList<TLRPC.Chat> adminedChannels;
 
     public void loadAdminedBots() {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         if (!loadingAdminedBots && adminedBots == null) {
             loadingAdminedBots = true;
             TL_bots.getAdminedBots req1 = new TL_bots.getAdminedBots();
@@ -574,6 +579,7 @@ public class BotStarsController {
     }
 
     public void loadAdminedChannels() {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         if (!loadingAdminedChannels && adminedChannels == null) {
             loadingAdminedChannels = true;
             TLRPC.TL_channels_getAdminedPublicChannels req2 = new TLRPC.TL_channels_getAdminedPublicChannels();

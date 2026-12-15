@@ -5682,6 +5682,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
 
         if (MessagesController.getInstance(currentAccount).pendingSuggestions.contains("STARS_SUBSCRIPTION_LOW_BALANCE")) {
+            if (!BuildVars.PREMIUM_ENABLED) return false;
             StarsController c = StarsController.getInstance(currentAccount);
             if (!c.hasInsufficientSubscriptions()) {
                 c.loadInsufficientSubscriptions();

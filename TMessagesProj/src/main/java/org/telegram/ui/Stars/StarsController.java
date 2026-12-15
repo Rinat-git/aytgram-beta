@@ -199,6 +199,7 @@ public class StarsController {
     }
 
     public TL_stars.StarsAmount getBalance(boolean withMinus, Runnable loaded, boolean force) {
+        if (!BuildVars.PREMIUM_ENABLED) return balance;
         if ((!balanceLoaded || System.currentTimeMillis() - lastBalanceLoaded > 1000 * 60) && !balanceLoading || force) {
             balanceLoading = true;
             TL_stars.TL_payments_getStarsStatus req = new TL_stars.TL_payments_getStarsStatus();
@@ -303,7 +304,7 @@ public class StarsController {
     }
 
     public boolean balanceAvailable() {
-        return balanceLoaded;
+        return BuildVars.PREMIUM_ENABLED && balanceLoaded;
     }
 
     private boolean optionsLoading, optionsLoaded;
@@ -609,6 +610,7 @@ public class StarsController {
         }
     }
     public void loadTransactions(int type) {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         if (loading[type] || endReached[type]) {
             return;
         }
@@ -676,6 +678,7 @@ public class StarsController {
     }
 
     public void loadSubscriptions() {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         if (ton || subscriptionsLoading || subscriptionsEndReached) return;
         subscriptionsLoading = true;
         final TL_stars.TL_getStarsSubscriptions req = new TL_stars.TL_getStarsSubscriptions();
@@ -710,6 +713,7 @@ public class StarsController {
     public final ArrayList<TL_stars.StarsSubscription> insufficientSubscriptions = new ArrayList<>();
     private boolean insufficientSubscriptionsLoading;
     public void loadInsufficientSubscriptions() {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         if (insufficientSubscriptionsLoading) return;
         insufficientSubscriptionsLoading = true;
         TL_stars.TL_getStarsSubscriptions req = new TL_stars.TL_getStarsSubscriptions();
@@ -2265,6 +2269,7 @@ public class StarsController {
     }
 
     public void loadStarGifts() {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         if (giftsLoading || giftsLoaded && (System.currentTimeMillis() - giftsRemoteTime) < 1000 * 60) return;
         giftsLoading = true;
 
