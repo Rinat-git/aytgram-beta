@@ -2024,7 +2024,7 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
                 appearAnimation(reactionWidget);
                 return true;
             } else if (widgetId == EmojiBottomSheet.WIDGET_LINK) {
-                if (!UserConfig.getInstance(currentAccount).isPremium()) {
+                if (BuildVars.PREMIUM_ENABLED && !UserConfig.getInstance(currentAccount).isPremium()) {
                     try {
                         alert.container.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                     } catch (Exception ignored) {}

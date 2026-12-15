@@ -7519,6 +7519,7 @@ public class StoryRecorder implements NotificationCenter.NotificationCenterDeleg
     }
 
     private void openPremium() {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         if (previewView != null) {
             previewView.updatePauseReason(4, true);
         }

@@ -6850,6 +6850,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow selectAnimatedEmojiDialog;
 
     public void showStatusSelect() {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         if (selectAnimatedEmojiDialog != null) {
             return;
         }

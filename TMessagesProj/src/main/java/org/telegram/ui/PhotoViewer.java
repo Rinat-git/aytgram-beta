@@ -7915,7 +7915,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                 parentAlert.dismiss(true);
             }
             if (parentFragment != null) {
-                parentFragment.presentFragment(new PremiumPreviewFragment("caption_limit"));
+                if (BuildVars.PREMIUM_ENABLED) parentFragment.presentFragment(new PremiumPreviewFragment("caption_limit"));
             }
         }).setOnHideListener(() -> {
             limitBulletin = null;

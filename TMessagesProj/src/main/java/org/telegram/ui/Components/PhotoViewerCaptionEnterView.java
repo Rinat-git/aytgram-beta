@@ -45,6 +45,7 @@ import android.widget.LinearLayout;
 import androidx.core.graphics.ColorUtils;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.Emoji;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
@@ -651,6 +652,7 @@ public class PhotoViewerCaptionEnterView extends FrameLayout implements Notifica
 
             @Override
             public void onAnimatedEmojiUnlockClick() {
+                if (!BuildVars.PREMIUM_ENABLED) return;
                 new PremiumFeatureBottomSheet(new BaseFragment() {
                     @Override
                     public int getCurrentAccount() {

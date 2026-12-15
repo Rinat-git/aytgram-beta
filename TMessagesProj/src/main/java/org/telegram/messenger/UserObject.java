@@ -178,6 +178,7 @@ public class UserObject {
     }
 
     public static Long getEmojiStatusDocumentId(TLRPC.EmojiStatus emojiStatus) {
+        if (!BuildVars.PREMIUM_ENABLED) return null;
         if (emojiStatus == null) {
             return null;
         }

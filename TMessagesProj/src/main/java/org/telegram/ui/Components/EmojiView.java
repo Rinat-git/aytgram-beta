@@ -83,6 +83,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.LinearSmoothScroller;
 
+import org.telegram.messenger.BuildVars;
 import org.telegram.ui.Components.blur3.utils.Blur3Utils;
 import org.telegram.ui.recyclerview.LinearSmoothScrollerCustom;
 import androidx.recyclerview.widget.RecyclerView;
@@ -1578,7 +1579,7 @@ public class EmojiView extends FrameLayout implements
         super(context);
         this.shouldDrawBackground = shouldDrawBackground;
         this.fragment = fragment;
-        this.allowAnimatedEmoji = needAnimatedEmoji;
+        this.allowAnimatedEmoji = needAnimatedEmoji && BuildVars.PREMIUM_ENABLED;
         this.resourcesProvider = resourcesProvider;
         this.glassDesign = glassDesign;
 

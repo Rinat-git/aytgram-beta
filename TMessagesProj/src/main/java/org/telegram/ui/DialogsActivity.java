@@ -5091,7 +5091,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 if (dialogId == UserConfig.getInstance(currentAccount).getClientUserId()) {
                     if (!storiesEnabled) {
                         if (dialogStoriesCell != null) {
-                            dialogStoriesCell.showPremiumHint();
+                            if (BuildVars.PREMIUM_ENABLED) dialogStoriesCell.showPremiumHint();
                         }
                         return;
                     }

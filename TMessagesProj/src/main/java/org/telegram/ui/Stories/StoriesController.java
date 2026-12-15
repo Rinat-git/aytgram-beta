@@ -4607,7 +4607,7 @@ public class StoriesController {
                 } else if (err.text.equalsIgnoreCase("PREMIUM_ACCOUNT_REQUIRED")) {
                     BaseFragment lastFragment = LaunchActivity.getLastFragment();
                     if (showLimitsBottomSheet && lastFragment != null) {
-                        lastFragment.showDialog(new PremiumFeatureBottomSheet(lastFragment, PremiumPreviewFragment.PREMIUM_FEATURE_STORIES, true));
+                        if (BuildVars.PREMIUM_ENABLED) lastFragment.showDialog(new PremiumFeatureBottomSheet(lastFragment, PremiumPreviewFragment.PREMIUM_FEATURE_STORIES, true));
                     }
                     consumer.run(false);
                 } else {

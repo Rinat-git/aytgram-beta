@@ -649,6 +649,7 @@ public class MediaDataController extends BaseController {
     }
 
     public void loadPremiumPromo(boolean cache) {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         isLoadingPremiumPromo = true;
         if (cache) {
             getMessagesStorage().getStorageQueue().postRunnable(() -> {
@@ -2675,6 +2676,7 @@ public class MediaDataController extends BaseController {
     }
 
     public void checkPremiumGiftStickers() {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         if (getUserConfig().premiumGiftsStickerPack != null) {
             String packName = getUserConfig().premiumGiftsStickerPack;
             TLRPC.TL_messages_stickerSet set = getStickerSetByName(packName);
@@ -2707,6 +2709,7 @@ public class MediaDataController extends BaseController {
     }
 
     public void checkTonGiftStickers() {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         if (getUserConfig().premiumTonStickerPack != null) {
             String packName = getUserConfig().premiumTonStickerPack;
             TLRPC.TL_messages_stickerSet set = getStickerSetByName(packName);
@@ -8870,7 +8873,7 @@ public class MediaDataController extends BaseController {
         }
         loadRecents(MediaDataController.TYPE_FAVE, false, true, false);
         loadRecents(MediaDataController.TYPE_GREETINGS, false, true, false);
-        loadRecents(MediaDataController.TYPE_PREMIUM_STICKERS, false, false, true);
+        if (BuildVars.PREMIUM_ENABLED) loadRecents(MediaDataController.TYPE_PREMIUM_STICKERS, false, false, true);
         checkFeaturedStickers();
         checkFeaturedEmoji();
         checkReactions();
@@ -9368,6 +9371,7 @@ public class MediaDataController extends BaseController {
     private boolean triedLoadingEmojipacks = false;
 
     public void fillWithAnimatedEmoji(ArrayList<KeywordResult> result, Integer maxAnimatedPerEmojiInput, boolean allowTopicIcons, boolean forcePremium, boolean includeOnlyTextColor, Runnable onDone) {
+        if (!BuildVars.PREMIUM_ENABLED) { if (onDone != null) onDone.run(); return; }
         if (result == null || result.isEmpty()) {
             if (onDone != null) {
                 onDone.run();

@@ -53,6 +53,8 @@ import androidx.core.graphics.ColorUtils;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
+import org.telegram.messenger.BuildVars;
 import org.telegram.ui.recyclerview.LinearSmoothScrollerCustom;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -1438,6 +1440,7 @@ public class EmojiBottomSheet extends BottomSheet implements NotificationCenter.
     }
 
     private void openPremium() {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         Bulletin.hideVisible();
         PremiumFeatureBottomSheet sheet = new PremiumFeatureBottomSheet(new BaseFragment() {
             { currentAccount = EmojiBottomSheet.this.currentAccount; }
@@ -3019,7 +3022,7 @@ public class EmojiBottomSheet extends BottomSheet implements NotificationCenter.
             }
 
             public Button needsPremium() {
-                if (!UserConfig.getInstance(currentAccount).isPremium()) {
+                if (BuildVars.PREMIUM_ENABLED && !UserConfig.getInstance(currentAccount).isPremium()) {
                     lockDrawable = getContext().getResources().getDrawable(R.drawable.msg_mini_lock3).mutate();
                     lockDrawable.setColorFilter(new PorterDuffColorFilter(Theme.multAlpha(Color.WHITE, .60f), PorterDuff.Mode.SRC_IN));
                     lockPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
