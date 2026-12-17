@@ -457,6 +457,7 @@ public class AppGlobalConfig {
         }
 
         public boolean get() {
+            if (!BuildVars.WALLET_ENABLED && "wallet_available".equals(handler.name)) return false;
             return handler.value;
         }
 

@@ -2163,6 +2163,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
     }
 
     private void openGramTransaction() {
+        if (!BuildVars.WALLET_ENABLED) return;
         if (!hasWalletActionLayout()) return;
         final MessageObject msg = currentMessageObject;
         if (msg == null || msg.messageOwner == null) return;

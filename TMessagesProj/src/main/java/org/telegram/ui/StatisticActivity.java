@@ -6,6 +6,7 @@ import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.LocaleController.getString;
 
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 import android.animation.Animator;
 import android.graphics.PorterDuff;

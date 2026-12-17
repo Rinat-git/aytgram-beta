@@ -1707,6 +1707,7 @@ public class LinkManager {
     }
 
     private boolean handleTc(Uri uri) {
+        if (!BuildVars.WALLET_ENABLED) return false;
         uri = normalizeTgUri(uri);
 
         final List<String> _segments = uri.getPathSegments();
