@@ -30,6 +30,7 @@ import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.ChannelBoostsController;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.ContactsController;
@@ -595,6 +596,7 @@ public class BoostsActivity extends GradientHeaderActivity implements Notificati
 
     @Override
     public boolean onFragmentCreate() {
+        if (!BuildVars.PREMIUM_ENABLED) return false;
         getNotificationCenter().addWeakObserver(this, NotificationCenter.boostByChannelCreated);
         getNotificationCenter().addWeakObserver(this, NotificationCenter.chatWasBoostedByUser);
         return super.onFragmentCreate();

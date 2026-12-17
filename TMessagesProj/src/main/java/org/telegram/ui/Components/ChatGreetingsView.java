@@ -26,6 +26,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.DocumentObject;
 import org.telegram.messenger.FileLoader;
 import org.telegram.messenger.ImageLocation;
@@ -544,39 +545,41 @@ public class ChatGreetingsView extends LinearLayout implements Theme.Colorable {
         ThemeBind.fillBackground(imageView, Theme.createCircleDrawable(dp(80), Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider)), ThemeBind.of(Theme.key_featuredStickers_addButton), resourcesProvider);
         layout.addView(imageView, LayoutHelper.createLinear(80, 80, Gravity.CENTER_HORIZONTAL, 0, 16, 0, 16));
 
-        final boolean premiumLocked = MessagesController.getInstance(currentAccount).premiumFeaturesBlocked();
+        if (BuildVars.PREMIUM_ENABLED) {
+            final boolean premiumLocked = MessagesController.getInstance(currentAccount).premiumFeaturesBlocked();
 
-        TextView headerView = new TextView(context);
-        headerView.setTypeface(AndroidUtilities.bold());
-        headerView.setGravity(Gravity.CENTER);
-        ThemeBind.textColor(headerView, Theme.key_dialogTextBlack, resourcesProvider);
-        headerView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 20);
-        headerView.setText(LocaleController.getString(premiumLocked ? R.string.PremiumMessageHeaderLocked : R.string.PremiumMessageHeader));
-        layout.addView(headerView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 12, 0, 12, 0));
+            TextView headerView = new TextView(context);
+            headerView.setTypeface(AndroidUtilities.bold());
+            headerView.setGravity(Gravity.CENTER);
+            ThemeBind.textColor(headerView, Theme.key_dialogTextBlack, resourcesProvider);
+            headerView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 20);
+            headerView.setText(LocaleController.getString(premiumLocked ? R.string.PremiumMessageHeaderLocked : R.string.PremiumMessageHeader));
+            layout.addView(headerView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 12, 0, 12, 0));
 
-        TextView descriptionView = new TextView(context);
-        descriptionView.setGravity(Gravity.CENTER);
-        ThemeBind.textColor(descriptionView, Theme.key_dialogTextBlack, resourcesProvider);
-        descriptionView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
-        String username = "";
-        if (dialogId > 0) {
-            TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
-            username = UserObject.getFirstName(user);
-        }
-        descriptionView.setText(AndroidUtilities.replaceTags(formatString(premiumLocked ? R.string.PremiumMessageTextLocked : R.string.PremiumMessageText, username, username)));
-        layout.addView(descriptionView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 12, 9, 12, 19));
+            TextView descriptionView = new TextView(context);
+            descriptionView.setGravity(Gravity.CENTER);
+            ThemeBind.textColor(descriptionView, Theme.key_dialogTextBlack, resourcesProvider);
+            descriptionView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
+            String username = "";
+            if (dialogId > 0) {
+                TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+                username = UserObject.getFirstName(user);
+            }
+            descriptionView.setText(AndroidUtilities.replaceTags(formatString(premiumLocked ? R.string.PremiumMessageTextLocked : R.string.PremiumMessageText, username, username)));
+            layout.addView(descriptionView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 12, 9, 12, 19));
 
-        if (!premiumLocked) {
-            PremiumButtonView button2 = new PremiumButtonView(context, true, resourcesProvider);
-            button2.setOnClickListener(v2 -> {
-                BaseFragment lastFragment = LaunchActivity.getLastFragment();
-                if (lastFragment != null) {
-                    lastFragment.presentFragment(new PremiumPreviewFragment("contact"));
-                    sheet.dismiss();
-                }
-            });
-            button2.setOverlayText(LocaleController.getString(R.string.PremiumMessageButton), false, false);
-            layout.addView(button2, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.CENTER_HORIZONTAL, 0, 0, 0, 4));
+            if (!premiumLocked) {
+                PremiumButtonView button2 = new PremiumButtonView(context, true, resourcesProvider);
+                button2.setOnClickListener(v2 -> {
+                    BaseFragment lastFragment = LaunchActivity.getLastFragment();
+                    if (lastFragment != null) {
+                        lastFragment.presentFragment(new PremiumPreviewFragment("contact"));
+                        sheet.dismiss();
+                    }
+                });
+                button2.setOverlayText(LocaleController.getString(R.string.PremiumMessageButton), false, false);
+                layout.addView(button2, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.CENTER_HORIZONTAL, 0, 0, 0, 4));
+            }
         }
 
         sheet.setCustomView(layout);

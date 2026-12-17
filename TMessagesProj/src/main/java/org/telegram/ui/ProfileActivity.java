@@ -6249,7 +6249,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (currentChat != null) {
             HintsController.Hint.ChannelGiftHint.doNotShowAgain();
         }
-        showDialog(new GiftSheet(getContext(), currentAccount, getDialogId(), null, null));
+        if (BuildVars.PREMIUM_ENABLED) {  showDialog(new GiftSheet(getContext(), currentAccount, getDialogId(), null, null));}
     }
 
     private void onCallClicked(boolean isVideoCall) {
@@ -11055,7 +11055,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (BuildVars.PREMIUM_ENABLED && userInfo != null && userInfo.can_view_revenue && BotStarsController.getInstance(currentAccount).getTONBalance(userId) > 0) {
                         botTonBalanceRow = rowCount++;
                     }
-                    if (BuildVars.PREMIUM_ENABLED && BotStarsController.getInstance(currentAccount).getBotStarsBalance(userId).amount > 0 || BotStarsController.getInstance(currentAccount).hasTransactions(userId)) {
+                    if (BuildVars.PREMIUM_ENABLED && (BotStarsController.getInstance(currentAccount).getBotStarsBalance(userId).amount > 0 || BotStarsController.getInstance(currentAccount).hasTransactions(userId))) {
                         botStarsBalanceRow = rowCount++;
                     }
                 }
@@ -11721,52 +11721,54 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             }
                             return;
                         }
-                        PremiumPreviewBottomSheet premiumPreviewBottomSheet = new PremiumPreviewBottomSheet(ProfileActivity.this, currentAccount, user, resourcesProvider);
-                        int[] coords = new int[2];
-                        textView.getLocationOnScreen(coords);
-                        premiumPreviewBottomSheet.startEnterFromX = textView.rightDrawableX;
-                        premiumPreviewBottomSheet.startEnterFromY = textView.rightDrawableY;
-                        premiumPreviewBottomSheet.startEnterFromScale = textView.getScaleX();
-                        premiumPreviewBottomSheet.startEnterFromX1 = textView.getLeft();
-                        premiumPreviewBottomSheet.startEnterFromY1 = textView.getTop();
-                        premiumPreviewBottomSheet.startEnterFromView = textView;
-                        if (textView.getRightDrawable() == emojiStatusDrawable && emojiStatusDrawable != null && emojiStatusDrawable.getDrawable() instanceof AnimatedEmojiDrawable) {
-                            premiumPreviewBottomSheet.startEnterFromScale *= 0.98f;
-                            TLRPC.Document document = ((AnimatedEmojiDrawable) emojiStatusDrawable.getDrawable()).getDocument();
-                            if (document != null) {
-                                BackupImageView icon = new BackupImageView(getContext());
-                                String filter = "160_160";
-                                ImageLocation mediaLocation;
-                                String mediaFilter;
-                                SvgHelper.SvgDrawable thumbDrawable = DocumentObject.getSvgThumb(document.thumbs, Theme.key_windowBackgroundWhiteGrayIcon, 0.2f);
-                                TLRPC.PhotoSize thumb = FileLoader.getClosestPhotoSizeWithSize(document.thumbs, 90);
-                                if ("video/webm".equals(document.mime_type)) {
-                                    mediaLocation = ImageLocation.getForDocument(document);
-                                    mediaFilter = filter + "_" + ImageLoader.AUTOPLAY_FILTER;
-                                    if (thumbDrawable != null) {
-                                        thumbDrawable.overrideWidthAndHeight(512, 512);
+                        if (BuildVars.PREMIUM_ENABLED) {
+                            PremiumPreviewBottomSheet premiumPreviewBottomSheet = new PremiumPreviewBottomSheet(ProfileActivity.this, currentAccount, user, resourcesProvider);
+                            int[] coords = new int[2];
+                            textView.getLocationOnScreen(coords);
+                            premiumPreviewBottomSheet.startEnterFromX = textView.rightDrawableX;
+                            premiumPreviewBottomSheet.startEnterFromY = textView.rightDrawableY;
+                            premiumPreviewBottomSheet.startEnterFromScale = textView.getScaleX();
+                            premiumPreviewBottomSheet.startEnterFromX1 = textView.getLeft();
+                            premiumPreviewBottomSheet.startEnterFromY1 = textView.getTop();
+                            premiumPreviewBottomSheet.startEnterFromView = textView;
+                            if (textView.getRightDrawable() == emojiStatusDrawable && emojiStatusDrawable != null && emojiStatusDrawable.getDrawable() instanceof AnimatedEmojiDrawable) {
+                                premiumPreviewBottomSheet.startEnterFromScale *= 0.98f;
+                                TLRPC.Document document = ((AnimatedEmojiDrawable) emojiStatusDrawable.getDrawable()).getDocument();
+                                if (document != null) {
+                                    BackupImageView icon = new BackupImageView(getContext());
+                                    String filter = "160_160";
+                                    ImageLocation mediaLocation;
+                                    String mediaFilter;
+                                    SvgHelper.SvgDrawable thumbDrawable = DocumentObject.getSvgThumb(document.thumbs, Theme.key_windowBackgroundWhiteGrayIcon, 0.2f);
+                                    TLRPC.PhotoSize thumb = FileLoader.getClosestPhotoSizeWithSize(document.thumbs, 90);
+                                    if ("video/webm".equals(document.mime_type)) {
+                                        mediaLocation = ImageLocation.getForDocument(document);
+                                        mediaFilter = filter + "_" + ImageLoader.AUTOPLAY_FILTER;
+                                        if (thumbDrawable != null) {
+                                            thumbDrawable.overrideWidthAndHeight(512, 512);
+                                        }
+                                    } else {
+                                        if (thumbDrawable != null && MessageObject.isAnimatedStickerDocument(document, false)) {
+                                            thumbDrawable.overrideWidthAndHeight(512, 512);
+                                        }
+                                        mediaLocation = ImageLocation.getForDocument(document);
+                                        mediaFilter = filter;
                                     }
-                                } else {
-                                    if (thumbDrawable != null && MessageObject.isAnimatedStickerDocument(document, false)) {
-                                        thumbDrawable.overrideWidthAndHeight(512, 512);
+                                    icon.setLayerNum(7);
+                                    icon.setRoundRadius(AndroidUtilities.dp(4));
+                                    icon.setImage(mediaLocation, mediaFilter, ImageLocation.getForDocument(thumb, document), "140_140", thumbDrawable, document);
+                                    if (((AnimatedEmojiDrawable) emojiStatusDrawable.getDrawable()).canOverrideColor()) {
+                                        icon.setColorFilter(new PorterDuffColorFilter(getThemedColor(Theme.key_windowBackgroundWhiteBlueIcon), PorterDuff.Mode.SRC_IN));
+                                        premiumPreviewBottomSheet.statusStickerSet = MessageObject.getInputStickerSet(document);
+                                    } else {
+                                        premiumPreviewBottomSheet.statusStickerSet = MessageObject.getInputStickerSet(document);
                                     }
-                                    mediaLocation = ImageLocation.getForDocument(document);
-                                    mediaFilter = filter;
+                                    premiumPreviewBottomSheet.overrideTitleIcon = icon;
+                                    premiumPreviewBottomSheet.isEmojiStatus = true;
                                 }
-                                icon.setLayerNum(7);
-                                icon.setRoundRadius(AndroidUtilities.dp(4));
-                                icon.setImage(mediaLocation, mediaFilter, ImageLocation.getForDocument(thumb, document), "140_140", thumbDrawable, document);
-                                if (((AnimatedEmojiDrawable) emojiStatusDrawable.getDrawable()).canOverrideColor()) {
-                                    icon.setColorFilter(new PorterDuffColorFilter(getThemedColor(Theme.key_windowBackgroundWhiteBlueIcon), PorterDuff.Mode.SRC_IN));
-                                    premiumPreviewBottomSheet.statusStickerSet = MessageObject.getInputStickerSet(document);
-                                } else {
-                                    premiumPreviewBottomSheet.statusStickerSet = MessageObject.getInputStickerSet(document);
-                                }
-                                premiumPreviewBottomSheet.overrideTitleIcon = icon;
-                                premiumPreviewBottomSheet.isEmojiStatus = true;
                             }
+                            showDialog(premiumPreviewBottomSheet);
                         }
-                        showDialog(premiumPreviewBottomSheet);
                     });
                 }
             }
@@ -12239,8 +12241,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         otherItem.addSubItem(add_photo, R.drawable.msg_addphoto, LocaleController.getString(R.string.AddPhoto));
                     }
                 }
-                editColorItem = otherItem.addSubItem(edit_color, R.drawable.menu_profile_colors, LocaleController.getString(R.string.ProfileColorEdit));
-                updateEditColorIcon();
+                if (BuildVars.PREMIUM_ENABLED) {
+                    editColorItem = otherItem.addSubItem(edit_color, R.drawable.menu_profile_colors, LocaleController.getString(R.string.ProfileColorEdit));
+                    updateEditColorIcon();
+                }
                 if (myProfile) {
                     setUsernameItem = otherItem.addSubItem(set_username, R.drawable.menu_username_change, getString(R.string.ProfileUsernameEdit));
                     linkItem = otherItem.addSubItem(copy_link_profile, R.drawable.msg_link2, getString(R.string.ProfileCopyLink));

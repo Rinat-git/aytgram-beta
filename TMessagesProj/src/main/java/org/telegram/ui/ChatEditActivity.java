@@ -1336,7 +1336,7 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
             if (channelAffiliateProgramsCell != null) {
                 infoContainer.addView(channelAffiliateProgramsCell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
             }
-            if (channelAffiliateProgramsCell != null && getMessagesController().starrefConnectAllowed && ChatObject.isChannelAndNotMegaGroup(currentChat)) {
+            if (BuildVars.PREMIUM_ENABLED && channelAffiliateProgramsCell != null && getMessagesController().starrefConnectAllowed && ChatObject.isChannelAndNotMegaGroup(currentChat)) {
                 channelAffiliateProgramsCell.setVisibility(View.VISIBLE);
             }
             if (logCell != null) {
@@ -1361,6 +1361,7 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
             ThemeBind.selectorBackground(botAffiliateProgramCell, Theme.getSelectorDrawable(false), null, ThemeBind.of(Theme.key_listSelector));
             botAffiliateProgramCell.setTextAndValueAndIcon(applyNewSpan(getString(R.string.AffiliateProgramBot)), "", R.drawable.msg_shareout, true);
             infoContainer.addView(botAffiliateProgramCell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+            if (!BuildVars.PREMIUM_ENABLED) botAffiliateProgramCell.setVisibility(View.GONE);
             botAffiliateProgramCell.setOnClickListener(v -> {
                 presentFragment(new AffiliateProgramFragment(userId));
             });
@@ -1505,7 +1506,7 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
                 gap.setTag(R.id.fit_width_tag, 1);
                 linearLayout1.addView(gap, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 12));
 
-                balanceContainer.setVisibility(starsBalanceCell.getVisibility() == View.VISIBLE || tonBalanceCell.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
+                balanceContainer.setVisibility(BuildVars.PREMIUM_ENABLED && (starsBalanceCell.getVisibility() == View.VISIBLE || tonBalanceCell.getVisibility() == View.VISIBLE) ? View.VISIBLE : View.GONE);
             }
         }
 
@@ -1881,7 +1882,7 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
                     if (publicLinkCell != null) {
                         publicLinkCell.setNeedDivider(c.botHasStars(userId) || c.botHasTON(userId));
                     }
-                    balanceContainer.setVisibility(starsBalanceCell.getVisibility() == View.VISIBLE || tonBalanceCell.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
+                    balanceContainer.setVisibility(BuildVars.PREMIUM_ENABLED && (starsBalanceCell.getVisibility() == View.VISIBLE || tonBalanceCell.getVisibility() == View.VISIBLE) ? View.VISIBLE : View.GONE);
                 }
                 if (tonBalanceCell != null) {
                     BotStarsController c = BotStarsController.getInstance(currentAccount);
@@ -1905,7 +1906,7 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
                     if (publicLinkCell != null) {
                         publicLinkCell.setNeedDivider(c.botHasStars(userId) || c.botHasTON(userId));
                     }
-                    balanceContainer.setVisibility(starsBalanceCell.getVisibility() == View.VISIBLE || tonBalanceCell.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
+                    balanceContainer.setVisibility(BuildVars.PREMIUM_ENABLED && (starsBalanceCell.getVisibility() == View.VISIBLE || tonBalanceCell.getVisibility() == View.VISIBLE) ? View.VISIBLE : View.GONE);
                 }
             }
         } else if (id == NotificationCenter.userInfoDidLoad) {

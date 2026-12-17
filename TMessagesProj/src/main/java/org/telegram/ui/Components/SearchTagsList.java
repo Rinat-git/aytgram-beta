@@ -41,6 +41,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.Emoji;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MediaDataController;
@@ -155,6 +156,7 @@ public class SearchTagsList extends FrameLayout implements NotificationCenter.No
     }
 
     private void createPremiumLayout() {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         if (premiumLayout != null) {
             return;
         }
@@ -271,7 +273,7 @@ public class SearchTagsList extends FrameLayout implements NotificationCenter.No
                 return;
             }
             if (!UserConfig.getInstance(currentAccount).isPremium()) {
-                new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true).show();
+                if (BuildVars.PREMIUM_ENABLED) new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true).show();
                 return;
             }
             long hash = items.get(position).hash();
@@ -304,7 +306,7 @@ public class SearchTagsList extends FrameLayout implements NotificationCenter.No
             if (position < 0 || position >= items.size() || !UserConfig.getInstance(currentAccount).isPremium())
                 return false;
             if (!UserConfig.getInstance(currentAccount).isPremium()) {
-                new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true).show();
+                if (BuildVars.PREMIUM_ENABLED) new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true).show();
                 return true;
             }
             TagButton btn = (TagButton) view;

@@ -23152,7 +23152,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                         chatActivity.removeMessageWithThanos(currentMessageObject);
                     }
                 } else {
-                    new PremiumFeatureBottomSheet(parentFragment, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true).show();
+                    if (BuildVars.PREMIUM_ENABLED) new PremiumFeatureBottomSheet(parentFragment, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true).show();
                 }
             });
         }
@@ -23174,7 +23174,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                             chatActivity.removeMessageWithThanos(currentMessageObject);
                         }
                     } else {
-                        new PremiumFeatureBottomSheet(parentFragment, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true).show();
+                        if (BuildVars.PREMIUM_ENABLED) new PremiumFeatureBottomSheet(parentFragment, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true).show();
                     }
                 });
             }

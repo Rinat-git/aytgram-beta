@@ -551,6 +551,7 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
     }
 
     private void showUnlockPremium(float x, float y) {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         PremiumFeatureBottomSheet bottomSheet = new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_REACTIONS, true);
         bottomSheet.show();
     }

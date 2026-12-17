@@ -4340,6 +4340,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
         }
         if (!MessagesController.getInstance(currentAccount).premiumFeaturesBlocked() && MessagesController.getInstance(currentAccount).captionLengthLimitPremium > codepointCount) {
             BulletinFactory.of(sizeNotifierFrameLayout, resourcesProvider).createCaptionLimitBulletin(MessagesController.getInstance(currentAccount).captionLengthLimitPremium, () -> {
+                if (!BuildVars.PREMIUM_ENABLED) return;
                 dismiss(true);
                 if (baseFragment != null) {
                     baseFragment.presentFragment(new PremiumPreviewFragment("caption_limit"));
@@ -4359,6 +4360,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
         BulletinFactory.of(sizeNotifierFrameLayout, resourcesProvider).createCaptionLimitBulletin(MessagesController.getInstance(currentAccount).captionLengthLimitPremium, () -> {
             dismiss(true);
             if (parentFragment != null) {
+                if (!BuildVars.PREMIUM_ENABLED) return;
                 parentFragment.presentFragment(new PremiumPreviewFragment("caption_limit"));
             }
         }).show();
@@ -6863,7 +6865,8 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
                 if (plainTextEnabled) {
                     locationButton = buttonsCount++;
                 }
-                if (plainTextEnabled && MessagesController.getInstance(currentAccount).richEditorAvailable()) {
+                if (plainTextEnabled && MessagesController.getInstance(currentAccount).richEditorAvailable()
+                        && (BuildVars.PREMIUM_ENABLED || MessagesController.getInstance(currentAccount).storyEntitiesAllowed())) {
                     richButton = buttonsCount++;
                 }
 
@@ -6874,7 +6877,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
                     contactButton = buttonsCount++;
                 }
                 musicButton = buttonsCount++;
-                if (todoEnabled) {
+                if (todoEnabled  && BuildVars.PREMIUM_ENABLED) {
                     todoButton = buttonsCount++;
                 }
                 if (baseFragment instanceof ChatActivity && ((ChatActivity) baseFragment).getChatMode() == 0 && user != null && !paidUser && !user.bot && QuickRepliesController.getInstance(currentAccount).hasReplies()) {

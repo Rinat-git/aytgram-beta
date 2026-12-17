@@ -66,6 +66,8 @@ import androidx.core.math.MathUtils;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.GridLayoutManager;
+
+import org.telegram.messenger.BuildVars;
 import org.telegram.ui.recyclerview.LinearSmoothScrollerCustom;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -4056,6 +4058,7 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
                 if (set == null || set.set == null) {
                     continue;
                 }
+                if (!BuildVars.PREMIUM_ENABLED && type != TYPE_AVATAR_CONSTRUCTOR && MessageObject.isPremiumEmojiPack(set)) continue;
                 if ((type == TYPE_SET_REPLY_ICON || type == TYPE_SET_REPLY_ICON_BOTTOM) && !MessageObject.isTextColorSet(set)) {
                     continue;
                 }
@@ -4126,6 +4129,7 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
                 if (documents == null) {
                     continue;
                 }
+                if (!BuildVars.PREMIUM_ENABLED && type != TYPE_AVATAR_CONSTRUCTOR && isPremiumPack) continue;
 
                 if ((type == TYPE_SET_REPLY_ICON || type == TYPE_SET_REPLY_ICON_BOTTOM) && (documents.isEmpty() || !MessageObject.isTextColorEmoji(documents.get(0)))) {
                     continue;

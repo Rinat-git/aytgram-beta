@@ -1697,6 +1697,13 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
 
     private void openStarsGiftTransaction() {
         if (currentMessageObject == null || currentMessageObject.messageOwner == null) return;
+        if (!BuildVars.PREMIUM_ENABLED && (currentMessageObject.messageOwner.action instanceof TLRPC.TL_messageActionPrizeStars
+                || currentMessageObject.messageOwner.action instanceof TLRPC.TL_messageActionGiftTon
+                || currentMessageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift
+                || currentMessageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique
+                || currentMessageObject.messageOwner.action instanceof TLRPC.TL_messageActionGiftPremium)) {
+            return;
+        }
         if (currentMessageObject.messageOwner.action instanceof TLRPC.TL_messageActionGiftStars) {
             StarsIntroActivity.showTransactionSheet(getContext(), currentAccount, currentMessageObject.messageOwner.date, currentMessageObject.messageOwner.from_id, currentMessageObject.messageOwner.peer_id, (TLRPC.TL_messageActionGiftStars) currentMessageObject.messageOwner.action, avatarStoryParams.resourcesProvider);
         } else if (currentMessageObject.messageOwner.action instanceof TLRPC.TL_messageActionPrizeStars) {

@@ -22,6 +22,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.DialogObject;
@@ -1028,7 +1029,7 @@ public class ReportBottomSheet extends BottomSheet {
 
                                 @Override
                                 public void onPremiumRequired() {
-                                    fragment.showDialog(new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true));
+                                    if (BuildVars.PREMIUM_ENABLED) fragment.showDialog(new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true));
                                 }
                             })
                             .show();
@@ -1260,7 +1261,7 @@ public class ReportBottomSheet extends BottomSheet {
 
                                 @Override
                                 public void onPremiumRequired() {
-                                    fragment.showDialog(new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true));
+                                    if (BuildVars.PREMIUM_ENABLED) fragment.showDialog(new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true));
                                 }
                             })
                             .show();

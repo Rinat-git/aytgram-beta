@@ -43,6 +43,7 @@ import androidx.core.view.NestedScrollingParentHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.DocumentObject;
 import org.telegram.messenger.ImageLocation;
 import org.telegram.messenger.ImageReceiver;
@@ -646,9 +647,9 @@ public class AvatarConstructorFragment extends BaseFragment {
             return;
         }
         if (isLocked()) {
-            BulletinFactory.of(bottomBulletinContainer, resourceProvider).createSimpleBulletin(R.raw.star_premium_2, premiumText(getString(R.string.PremiumAvatarToast), () -> {
+            if (BuildVars.PREMIUM_ENABLED) { BulletinFactory.of(bottomBulletinContainer, resourceProvider).createSimpleBulletin(R.raw.star_premium_2, premiumText(getString(R.string.PremiumAvatarToast), () -> {
                 presentFragment(new PremiumPreviewFragment("avatar"));
-            })).show();
+            })).show(); }
             return;
         }
         if (delegate != null) {

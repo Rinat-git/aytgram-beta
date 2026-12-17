@@ -25,6 +25,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
@@ -499,7 +500,7 @@ public class PostsSearchContainer extends FrameLayout {
     private void updateEmptyView() {
         AndroidUtilities.cancelRunOnUIThread(updateEmptyViewRunnable);
         final int now = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
-        if (!UserConfig.getInstance(currentAccount).isPremium()) {
+        if (BuildVars.PREMIUM_ENABLED && !UserConfig.getInstance(currentAccount).isPremium()) {
             emptyImageView.setVisibility(View.GONE);
             emptyTitleView.setText(getString(R.string.SearchPostsTitle));
             emptyTextView.setText(getString(R.string.SearchPostsText));

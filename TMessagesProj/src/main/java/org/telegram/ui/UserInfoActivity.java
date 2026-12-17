@@ -24,6 +24,7 @@ import androidx.annotation.Keep;
 
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.BotWebViewVibrationEffect;
 import org.telegram.messenger.ContactsController;
@@ -405,10 +406,10 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
         } else {
             items.add(SettingsActivity.SettingCell.Factory.of(BUTTON_CHANNEL, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.msg_filled_menu_channels, getString(R.string.EditProfileChannelTitle), channel.title));
         }
-        if (hadHours) {
+        if (BuildVars.PREMIUM_ENABLED && hadHours) {
             items.add(SettingsActivity.SettingCell.Factory.of(BUTTON_HOURS, IconBackgroundColors.ORANGE_DEEP.top, IconBackgroundColors.ORANGE_DEEP.bottom, R.drawable.filled_premium_hours, getString(R.string.EditProfileHours)));
         }
-        if (hadLocation) {
+        if (BuildVars.PREMIUM_ENABLED && hadLocation) {
             items.add(SettingsActivity.SettingCell.Factory.of(BUTTON_LOCATION, IconBackgroundColors.RED.top, IconBackgroundColors.RED.bottom, R.drawable.filled_location, getString(R.string.EditProfileLocation)));
         }
         if (bots != null && !bots.isEmpty()) {
@@ -450,7 +451,7 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
                 }
                 items.add(SettingsActivity.AccountCell.Factory.of(idx, account));
             }
-            if (!UserConfig.hasPremiumOnAccounts()) {
+            if (BuildVars.PREMIUM_ENABLED && !UserConfig.hasPremiumOnAccounts()) {
                 final int moreAccounts = Math.max(0, UserConfig.getMaxAccountCount() - UserConfig.getActivatedAccountsCount());
                 items.add(UItem.asShadow(
                     TextUtils.concat(

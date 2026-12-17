@@ -11621,13 +11621,13 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         boldN.setSpan(new TypefaceSpan(AndroidUtilities.bold()), 0, boldN.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
         if (profileActivity.hasStoryViewer()) return;
-        BulletinFactory.of(profileActivity).createSimpleBulletin(
+        if (BuildVars.PREMIUM_ENABLED) { BulletinFactory.of(profileActivity).createSimpleBulletin(
             R.raw.speed_limit,
             LocaleController.getString(isUpload ? R.string.UploadSpeedLimited : R.string.DownloadSpeedLimited),
             AndroidUtilities.replaceCharSequence("%d", AndroidUtilities.premiumText(LocaleController.getString(isUpload ? R.string.UploadSpeedLimitedMessage : R.string.DownloadSpeedLimitedMessage), () -> {
                 profileActivity.presentFragment(new PremiumPreviewFragment(isUpload ? "upload_speed" : "download_speed"));
             }), boldN)
-        ).setDuration(8000).show(true);
+        ).setDuration(8000).show(true); }
     }
 
     public boolean canEditStories() {

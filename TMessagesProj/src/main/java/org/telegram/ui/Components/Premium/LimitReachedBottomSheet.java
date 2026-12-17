@@ -45,6 +45,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.BotWebViewVibrationEffect;
 import org.telegram.messenger.ChannelBoostsController;
@@ -168,6 +169,18 @@ public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView imp
     private boolean isCurrentChat;
     private boolean lockInvalidation = false;
     private ChatMessageCell chatMessageCell;
+
+    @Override
+    public void show() {
+        if (!BuildVars.PREMIUM_ENABLED) {
+            new org.telegram.ui.ActionBar.AlertDialog.Builder(getContext())
+                    .setTitle(org.telegram.messenger.LocaleController.getString(org.telegram.messenger.R.string.LimitReached))
+                    .setPositiveButton(org.telegram.messenger.LocaleController.getString(org.telegram.messenger.R.string.OK), null)
+                    .show();
+            return;
+        }
+        super.show();
+    }
 
     public static String limitTypeToServerString(int type) {
         switch (type) {

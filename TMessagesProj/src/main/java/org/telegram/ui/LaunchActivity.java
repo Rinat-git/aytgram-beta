@@ -7741,7 +7741,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                         span.setSpan(new ClickableSpan() {
                             @Override
                             public void onClick(@NonNull View widget) {
-                                getActionBarLayout().presentFragment(new PremiumPreviewFragment("gift"));
+                                if (BuildVars.PREMIUM_ENABLED) { getActionBarLayout().presentFragment(new PremiumPreviewFragment("gift")); }
                             }
 
                             @Override
@@ -8172,7 +8172,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                         // plain dialog with the same already-accurate wording
                         // instead of the graphic tier comparison.
                         String sizeText = AndroidUtilities.formatFileSize(
-                                messagesController.uploadMaxFilePartsPremium * 512L * 1024L, true, true);
+                                messagesController.uploadMaxFileParts * 512L * 1024L, true, true);
                         AlertDialog.Builder builder = new AlertDialog.Builder(fragment.getParentActivity());
                         builder.setTitle(LocaleController.getString(R.string.FileTooLarge));
                         builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString("LimitReachedFileSizePremium", R.string.LimitReachedFileSizePremium, sizeText)));
@@ -8180,7 +8180,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                         fragment.showDialog(builder.create());
                     } else {
                         String sizeText = AndroidUtilities.formatFileSize(
-                                messagesController.uploadMaxFilePartsPremium * 512L * 1024L, true, true);
+                                messagesController.uploadMaxFileParts * 512L * 1024L, true, true);
                         AlertDialog.Builder builder = new AlertDialog.Builder(fragment.getParentActivity());
                         builder.setTitle(LocaleController.getString(R.string.FileTooLarge));
                         builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString("LimitReachedFileSizePremium", R.string.LimitReachedFileSizePremium, sizeText)));

@@ -5814,10 +5814,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     final TL_stars.SavedStarGift savedStarGift = StarsController.getInstance(currentAccount).findUserStarGift(gift.id);
                     if (savedStarGift != null && MessagesController.getGlobalMainSettings().getInt("statusgiftpage", 0) < 2) {
                         MessagesController.getGlobalMainSettings().edit().putInt("statusgiftpage", MessagesController.getGlobalMainSettings().getInt("statusgiftpage", 0) + 1).apply();
-                        new StarGiftSheet(getContext(), currentAccount, UserConfig.getInstance(currentAccount).getClientUserId(), resourceProvider)
+                        if (BuildVars.PREMIUM_ENABLED) {  new StarGiftSheet(getContext(), currentAccount, UserConfig.getInstance(currentAccount).getClientUserId(), resourceProvider)
                             .set(savedStarGift, null)
                             .setupWearPage()
-                            .show();
+                            .show(); }
                         if (popup[0] != null) {
                             selectAnimatedEmojiDialog = null;
                             popup[0].dismiss();
@@ -5887,7 +5887,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 .createSimpleBulletin(R.raw.star_premium_2, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.UserBlockedNonPremium, username)), LocaleController.getString(R.string.UserBlockedNonPremiumButton), () -> {
                     BaseFragment lastFragment = LaunchActivity.getLastFragment();
                     if (lastFragment != null) {
-                        presentFragment(new PremiumPreviewFragment("noncontacts"));
+                        if (BuildVars.PREMIUM_ENABLED) { presentFragment(new PremiumPreviewFragment("noncontacts")); }
                     }
                 });
         }
@@ -6006,7 +6006,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             dialogsHintCellVisible = true;
             dialogsHintCell.setOnClickListener(v -> {
                 if (state != null && state.today.size() == 1) {
-                    showDialog(new GiftSheet(getContext(), currentAccount, state.today.get(0).id, null, null).setBirthday());
+                    if (BuildVars.PREMIUM_ENABLED) {  showDialog(new GiftSheet(getContext(), currentAccount, state.today.get(0).id, null, null).setBirthday()); }
                     return;
                 }
                 UserSelectorBottomSheet.open(0, state);
@@ -6124,7 +6124,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                         .setDuration(Bulletin.DURATION_PROLONG)
                         .show();
             });
-        } else if (isPremiumRestoreHintVisible()) {
+        } else if (BuildVars.PREMIUM_ENABLED && isPremiumRestoreHintVisible()) {
             dialogsHintCellVisible = true;
             dialogsHintCell.setOnClickListener(v -> {
                 presentFragment(new PremiumPreviewFragment("dialogs_hint").setSelectAnnualByDefault());
@@ -6142,7 +6142,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     ),
                     LocaleController.getString(R.string.RestorePremiumHintMessage)
             );
-        } else if (isPremiumHintVisible()) {
+        } else if (BuildVars.PREMIUM_ENABLED && isPremiumHintVisible()) {
             dialogsHintCellVisible = true;
             dialogsHintCell.setOnClickListener(v -> {
                 presentFragment(new PremiumPreviewFragment("dialogs_hint").setSelectAnnualByDefault());

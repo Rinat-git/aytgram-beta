@@ -7765,7 +7765,7 @@ public class EmojiView extends FrameLayout implements
                         pack.expanded = true;
                         emojipacksProcessed.add(pack);
                     }
-                    if (premiumEmojis.size() > 0) {
+                    if (BuildVars.PREMIUM_ENABLED && premiumEmojis.size() > 0) {
                         EmojiPack pack = new EmojiPack();
                         pack.index = index++;
                         pack.set = set.set;
@@ -7809,6 +7809,7 @@ public class EmojiView extends FrameLayout implements
                         break;
                     }
                 }
+                if (!BuildVars.PREMIUM_ENABLED && premium) { index--; continue; }
                 pack.free = !premium;
                 pack.expanded = expandedEmojiSets.contains(pack.set.id);
                 pack.featured = true;

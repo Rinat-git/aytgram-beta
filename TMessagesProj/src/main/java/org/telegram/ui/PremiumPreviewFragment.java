@@ -1471,6 +1471,7 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
 
     @Override
     public boolean onFragmentCreate() {
+        if (!BuildVars.PREMIUM_ENABLED) return false;
         if (getMessagesController().premiumFeaturesBlocked()) {
             return false;
         }

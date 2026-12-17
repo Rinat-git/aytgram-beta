@@ -671,7 +671,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
                     AndroidUtilities.replaceTags(LocaleController.getString(R.string.OptionPremiumRequiredMessage)),
                     LocaleController.getString(R.string.OptionPremiumRequiredButton),
                     () -> {
-                        presentFragment(new PremiumPreviewFragment("noncontacts"));
+                        if (BuildVars.PREMIUM_ENABLED) { presentFragment(new PremiumPreviewFragment("noncontacts")); }
                     }
                 ).show();
                 BotWebViewVibrationEffect.APP_ERROR.vibrate();
@@ -683,7 +683,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
                         AndroidUtilities.replaceTags(LocaleController.getString(R.string.OptionPremiumRequiredMessage)),
                         LocaleController.getString(R.string.OptionPremiumRequiredButton),
                         () -> {
-                            presentFragment(new PremiumPreviewFragment("settings"));
+                            if (BuildVars.PREMIUM_ENABLED) { presentFragment(new PremiumPreviewFragment("settings"));}
                         }
                 ).show();
                 BotWebViewVibrationEffect.APP_ERROR.vibrate();
@@ -783,7 +783,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
                 updateDoneButton();
                 ((TextCheckCell) view).setChecked(selectedReadValue);
             } else if (position == readPremiumRow) {
-                presentFragment(new PremiumPreviewFragment("lastseen"));
+                if (BuildVars.PREMIUM_ENABLED) { presentFragment(new PremiumPreviewFragment("lastseen")); }
             } else if (position == showGiftIconRow) {
                 selectedGiftIconValue = !selectedGiftIconValue;
                 updateDoneButton();
@@ -899,6 +899,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
     }
 
     private void showPremiumBulletin() {
+        if (!BuildVars.PREMIUM_ENABLED) return;
         BulletinFactory.of(this).createSimpleBulletin(
             R.raw.star_premium_2,
             getString(R.string.OptionPremiumRequiredTitle),
@@ -1731,7 +1732,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
         }
 
         if (rulesType == PRIVACY_RULES_TYPE_MESSAGES && currentType == TYPE_PAY && !getUserConfig().isPremium()) {
-            showDialog(new PremiumFeatureBottomSheet(PrivacyControlActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_MESSAGE_PRIVACY, true));
+            if (BuildVars.PREMIUM_ENABLED) { showDialog(new PremiumFeatureBottomSheet(PrivacyControlActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_MESSAGE_PRIVACY, true)); }
             return;
         }
         if (currentType != 0 && rulesType == PRIVACY_RULES_TYPE_LASTSEEN && !getUserConfig().isPremium()) {
@@ -1886,7 +1887,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
                     ssb.setSpan(lockSpan, ssb.length() - 1, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                     button.setText(ssb, false);
                     button.setOnClickListener(v -> {
-                        showDialog(new PremiumFeatureBottomSheet(PrivacyControlActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_MESSAGE_PRIVACY, false));
+                        if (BuildVars.PREMIUM_ENABLED) { showDialog(new PremiumFeatureBottomSheet(PrivacyControlActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_MESSAGE_PRIVACY, false));}
                     });
                     frameLayout.addView(button, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.FILL, 18, 0, 18, 16));
                     view = frameLayout;
@@ -1992,7 +1993,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
                         privacyCell.setText(getString(R.string.PrivateMessagesChargePriceInfo));
                     } else if (position == detailRow && rulesType == PRIVACY_RULES_TYPE_MESSAGES) {
                         privacyCell.setText(AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.PrivacyMessagesInfo), () -> {
-                            presentFragment(new PremiumPreviewFragment("noncontacts"));
+                            if (BuildVars.PREMIUM_ENABLED) { presentFragment(new PremiumPreviewFragment("noncontacts")); }
                         }));
                     } else if (position == detailRow && rulesType == PRIVACY_RULES_TYPE_VOICE_MESSAGES) {
                         privacyCell.setText(LocaleController.getString(R.string.PrivacyVoiceMessagesInfo));

@@ -33,6 +33,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.LocaleController;
@@ -258,7 +259,7 @@ public class SearchViewPager extends ViewPagerFixed implements FilteredSearchVie
                                 .createAdReportedBulletin(LocaleController.getString(R.string.AdHidden))
                                 .show();
                         } else {
-                            new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true).show();
+                            if (BuildVars.PREMIUM_ENABLED) new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_ADS, true).show();
                         }
                         o.dismiss();
                     })

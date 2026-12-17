@@ -2094,7 +2094,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                                 item.setOnClickListener(v -> {
                                     item.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                                     BulletinFactory bulletinFactory = BulletinFactory.global();
-                                    if (bulletinFactory != null) {
+                                    if (bulletinFactory != null && BuildVars.PREMIUM_ENABLED) {
                                         bulletinFactory.createSimpleBulletin(R.raw.ic_save_to_gallery, AndroidUtilities.replaceSingleTag(
                                                 getString(R.string.SaveStoryToGalleryPremiumHint),
                                                 () -> {
@@ -2530,18 +2530,20 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                 descriptionView.setText(AndroidUtilities.replaceTags(getString(R.string.StoryQualityPremiumText)));
                 layout.addView(descriptionView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 32, 9, 32, 19));
 
-                ButtonWithCounterView button = new ButtonWithCounterView(getContext(), resourcesProvider);
-                button.setText(getString(R.string.StoryQualityIncrease), false);
-                SpannableStringBuilder lock = new SpannableStringBuilder("l");
-                ColoredImageSpan coloredImageSpan = new ColoredImageSpan(R.drawable.mini_switch_lock);
-                coloredImageSpan.setTopOffset(1);
-                lock.setSpan(coloredImageSpan, 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                button.setSubText(new SpannableStringBuilder().append(lock).append(getString(R.string.OptionPremiumRequiredTitle)), false);
-                layout.addView(button, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.CENTER_HORIZONTAL));
-                button.setOnClickListener(view -> {
-                    delegate.showDialog(new PremiumFeatureBottomSheet(storyViewer.fragment, PremiumPreviewFragment.PREMIUM_FEATURE_STORIES, false));
-                    sheet.dismiss();
-                });
+                if (BuildVars.PREMIUM_ENABLED) {
+                    ButtonWithCounterView button = new ButtonWithCounterView(getContext(), resourcesProvider);
+                    button.setText(getString(R.string.StoryQualityIncrease), false);
+                    SpannableStringBuilder lock = new SpannableStringBuilder("l");
+                    ColoredImageSpan coloredImageSpan = new ColoredImageSpan(R.drawable.mini_switch_lock);
+                    coloredImageSpan.setTopOffset(1);
+                    lock.setSpan(coloredImageSpan, 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    button.setSubText(new SpannableStringBuilder().append(lock).append(getString(R.string.OptionPremiumRequiredTitle)), false);
+                    layout.addView(button, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.CENTER_HORIZONTAL));
+                    button.setOnClickListener(view -> {
+                        delegate.showDialog(new PremiumFeatureBottomSheet(storyViewer.fragment, PremiumPreviewFragment.PREMIUM_FEATURE_STORIES, false));
+                        sheet.dismiss();
+                    });
+                }
 
                 sheet.setCustomView(layout);
                 delegate.showDialog(sheet);
@@ -2996,7 +2998,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
         } else {
             bulletin = BulletinFactory.of(storyContainer, resourcesProvider)
                 .createSimpleBulletin(R.raw.star_premium_2, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.UserBlockedRepliesNonPremium, username)), getString(R.string.UserBlockedNonPremiumButton), () -> {
-                    if (storyViewer != null) {
+                    if (BuildVars.PREMIUM_ENABLED && storyViewer != null) {
                         storyViewer.presentFragment(new PremiumPreviewFragment("noncontacts"));
                     }
                 });

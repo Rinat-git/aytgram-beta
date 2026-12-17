@@ -1219,6 +1219,14 @@ public class LinkManager {
             return true;
         }
 
+        if (!BuildVars.PREMIUM_ENABLED && ("stars".equalsIgnoreCase(first)
+                || "premium".equalsIgnoreCase(first)
+                || "business".equalsIgnoreCase(first)
+                || "ton".equalsIgnoreCase(first)
+                || "send-gift".equalsIgnoreCase(first))) {
+            return true; // тихо игнорируем
+        }
+
         if ("stars".equalsIgnoreCase(first)) {
             if ("top-up".equalsIgnoreCase(second)) {
                 new StarsIntroActivity.StarsOptionsSheet(activity, null).show();
@@ -1293,6 +1301,7 @@ public class LinkManager {
     private static final Pattern GET_PREMIUM_REF_PATTERN = Pattern.compile("^[a-z0-9_]{1,32}$");
 
     private boolean handleGetPremium(String ref) {
+        if (!BuildVars.PREMIUM_ENABLED) return true;
         String source = "tme_getpremium";
         if (ref != null) {
             ref = ref.toLowerCase(Locale.ROOT);
