@@ -8452,7 +8452,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private void checkStarRatingVisible() {
         if (ratingView != null) {
-            ratingView.setVisibility(!mediaHeaderVisible && isStarRatingVisible1);
+            ratingView.setVisibility(BuildVars.PREMIUM_ENABLED && !mediaHeaderVisible && isStarRatingVisible1);
         }
     }
 
@@ -11618,7 +11618,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         fallbackImage.setImage(ImageLocation.getForPhoto(smallSize, getUserInfo().fallback_photo), "50_50", (Drawable) null, 0, null, UserConfig.getInstance(currentAccount).getCurrentUser(), 0);
                     }
                 } else {
-                    if (userInfo != null && userInfo.stars_rating != null && userInfo.stars_rating.stars < 0) {
+                    if (BuildVars.PREMIUM_ENABLED && userInfo != null && userInfo.stars_rating != null && userInfo.stars_rating.stars < 0) {
                         newString2 = getString(R.string.StarRatingLevelNegative).toLowerCase(Locale.ROOT);
                     } else {
                         newString2 = LocaleController.getString(R.string.Online);
@@ -11776,7 +11776,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (userId == UserConfig.getInstance(currentAccount).clientUserId) {
                 if (hasFallbackPhoto) {
                     // the status is hidden over the fallback photo, which the description explains
-                    if (userInfo != null && userInfo.stars_rating != null && userInfo.stars_rating.stars < 0) {
+                    if (BuildVars.PREMIUM_ENABLED && userInfo != null && userInfo.stars_rating != null && userInfo.stars_rating.stars < 0) {
                         newString2 = getString(R.string.StarRatingLevelNegative).toLowerCase(Locale.ROOT);
                     } else {
                         newString2 = LocaleController.getString(R.string.Online);

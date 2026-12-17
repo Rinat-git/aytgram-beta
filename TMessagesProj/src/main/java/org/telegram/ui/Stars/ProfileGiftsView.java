@@ -257,7 +257,7 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
     public int maxCount;
 
     public void update() {
-        if (!MessagesController.getInstance(currentAccount).enableGiftsInProfile) {
+        if (!org.telegram.messenger.BuildVars.PREMIUM_ENABLED ||  !MessagesController.getInstance(currentAccount).enableGiftsInProfile) {
             return;
         }
 

@@ -48,10 +48,6 @@ android {
         localeFilters += ["zz"]
     }
 
-    println("KEY_ALIAS = ${RELEASE_KEY_ALIAS}")
-    println("STORE_PASSWORD_EXISTS = ${RELEASE_STORE_PASSWORD != null}")
-    println("KEY_PASSWORD_EXISTS = ${RELEASE_KEY_PASSWORD != null}")
-
     signingConfigs {
         debug {
             storeFile file("../TMessagesProj/config/release.keystore")

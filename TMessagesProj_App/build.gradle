@@ -196,4 +196,4 @@ android {
 
 // Прибрано: без хмарних залежностей. Push працює через keep-alive (self-hosted),
 // білд не потребує Firebase-проєкту / google-services.json.
-// apply plugin: 'com.google.gms.google-services'
+apply plugin: 'com.google.gms.google-services'
