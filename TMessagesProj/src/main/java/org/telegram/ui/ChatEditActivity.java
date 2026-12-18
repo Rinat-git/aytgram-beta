@@ -923,7 +923,7 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
                 });
             }
 
-            if (ChatObject.isChannelAndNotMegaGroup(currentChat) && (isChannel && ChatObject.canUserDoAdminAction(currentChat, ChatObject.ACTION_CHANGE_INFO))) {
+            if (BuildVars.PREMIUM_ENABLED && ChatObject.isChannelAndNotMegaGroup(currentChat) && (isChannel && ChatObject.canUserDoAdminAction(currentChat, ChatObject.ACTION_CHANGE_INFO))) {
                 suggestedCell = new TextCell(context);
                 ThemeBind.selectorBackground(suggestedCell, Theme.getSelectorDrawable(true), ThemeBind.of(Theme.key_windowBackgroundWhite), ThemeBind.of(Theme.key_listSelector));
                 suggestedCell.setTextAndValueAndIcon(
@@ -2610,7 +2610,7 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
         String finalString;
         if (availableReactions == null || availableReactions instanceof TLRPC.TL_chatReactionsNone) {
             finalString = getString(R.string.ReactionsOff);
-            if (chat != null && chat.paid_reactions_available) {
+            if (chat != null && BuildVars.PREMIUM_ENABLED && chat.paid_reactions_available) {
                 finalString = "1";
             }
         } else if (availableReactions instanceof TLRPC.TL_chatReactionsSome) {
@@ -2629,7 +2629,7 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
                 }
             }
             if (isChannelAndNotMegaGroup) {
-                if (chat != null && chat.paid_reactions_available) {
+                if (chat != null && BuildVars.PREMIUM_ENABLED && chat.paid_reactions_available) {
                     count++;
                 }
                 finalString = count == 0 ? getString(R.string.ReactionsOff) : String.valueOf(count);

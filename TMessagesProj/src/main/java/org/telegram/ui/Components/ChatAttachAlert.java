@@ -3976,7 +3976,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
                     }, resourcesProvider);
                 });
             }
-            if ((currentAttachLayout == photoLayout || currentAttachLayout == photoPreviewLayout) && currentAttachLayout.getSelectedItemsCount() == 1 && chatActivity != null && ChatObject.isMonoForum(chatActivity.getCurrentChat())) {
+            if (BuildVars.PREMIUM_ENABLED && (currentAttachLayout == photoLayout || currentAttachLayout == photoPreviewLayout) && currentAttachLayout.getSelectedItemsCount() == 1 && chatActivity != null && ChatObject.isMonoForum(chatActivity.getCurrentChat())) {
                 final ChatActivity finalChatActivity = chatActivity;
                 final long finalDialogId1 = dialogId;
                 options.add(R.drawable.input_suggest_paid_24, getString(R.string.PostSuggestionsSendWithOffer), () -> {

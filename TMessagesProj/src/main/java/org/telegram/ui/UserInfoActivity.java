@@ -412,7 +412,7 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
         if (BuildVars.PREMIUM_ENABLED && hadLocation) {
             items.add(SettingsActivity.SettingCell.Factory.of(BUTTON_LOCATION, IconBackgroundColors.RED.top, IconBackgroundColors.RED.bottom, R.drawable.filled_location, getString(R.string.EditProfileLocation)));
         }
-        if (bots != null && !bots.isEmpty()) {
+/*        if (bots != null && !bots.isEmpty()) {
             final StringBuilder value = new StringBuilder();
             for (final TL_account.TL_connectedBot bot : bots) {
                 final TLRPC.User botUser = MessagesController.getInstance(currentAccount).getUser(bot.bot_id);
@@ -425,7 +425,7 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
         } else {
             items.add(SettingsActivity.SettingCell.Factory.of(BUTTON_AI, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.premium_ai_editor, applyNewSpan(getString(R.string.EditProfileChatAutomation))));
         }
-        items.add(UItem.asShadow(-3, getString(R.string.EditProfileChatAutomationInfo)));
+        items.add(UItem.asShadow(-3, getString(R.string.EditProfileChatAutomationInfo)));*/
         final boolean hasAddAccount = UserConfig.getActivatedAccountsCount() < UserConfig.MAX_ACCOUNT_COUNT;
         if (hasAddAccount) {
             addAccountRow = items.size();

@@ -1001,9 +1001,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             case 19:
                 Browser.openUrl(getParentActivity(), LocaleController.getString(R.string.PrivacyPolicyUrl));
                 break;
-            case 30:
+/*            case 30:
                 Browser.openUrl(getParentActivity(), org.telegram.owpengram.OwpengramServers.SERVER_REPO_URL);
-                break;
+                break;*/
 
             case 20:
                 ProfileActivity.sendLogs(getParentActivity(), false);

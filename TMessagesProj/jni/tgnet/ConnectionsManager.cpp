@@ -146,7 +146,7 @@ ConnectionsManager::~ConnectionsManager() {
 // serving), corrupting native state -- this used to fall through to
 // instance9 for every instanceNum >= 10, which is exactly what broke once
 // MAX_ACCOUNT_COUNT was raised without extending this switch to match.
-static_assert(MAX_ACCOUNT_COUNT == 50,
+static_assert(MAX_ACCOUNT_COUNT == 5,
     "getInstance()'s switch below has one case per slot 0..49 -- if "
     "MAX_ACCOUNT_COUNT changes, extend (or shrink) that switch to match, "
     "then update this assert.");

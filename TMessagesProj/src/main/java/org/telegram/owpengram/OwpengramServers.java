@@ -29,7 +29,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class OwpengramServers {
 
-    private static final String PREFS_NAME = "owpengram_servers";
+    private static final String PREFS_NAME = "aytgram_servers";
     private static final String KEY_CUSTOM_SERVERS = "custom_servers";
     private static final String KEY_ACCOUNT_SERVER = "account_server_";
     // Built-in servers are rebuilt from compile-time constants by
@@ -38,11 +38,11 @@ public class OwpengramServers {
     // back into. This holds those cosmetic overrides, keyed by server id.
     private static final String KEY_BUILTIN_IDENTITY = "builtin_identity";
 
-    public static final String ID_OWPENGRAM = "AytApp184";
-    public static final String ID_TELEGRAM  = "telegram";
+    public static final String ID_AYTGRAM = "AytGram184";
+    /*public static final String ID_TELEGRAM  = "telegram";*/
 
     /** Public repository of the AytGram server, opened from the settings entry. */
-    public static final String SERVER_REPO_URL = "https://github.com/owpengram/owpengram-server";
+    /*public static final String SERVER_REPO_URL = "https://github.com/owpengram/owpengram-server";*/
 
     // Fired whenever the stored custom-server list changes (add/update/remove,
     // from ANY code path -- including one triggered from outside the
@@ -61,21 +61,30 @@ public class OwpengramServers {
         customServersChangedListeners.remove(listener);
     }
 
-    private static final String DEFAULT_HOST = "192.168.1.184";
+    private static final String DEFAULT_HOST = "2.132.207.19";
     private static final int    DEFAULT_PORT = 10443;
 
     static final String SERVER184_RSA_KEY =
             "-----BEGIN RSA PUBLIC KEY-----\n" +
-                    "MIIBCgKCAQEAqAU/zM6W2L0MjrqLTpvpGOPlJZv4FkODpsA1ldm0QTtUH51l+MTP\n"+
-                    "Pt65RM8P3lf0TyCapZ/E9g9VyLPYm2H5g1gmLPnjlm6JkNj+uLqZCUhXmxBM/M6d\n"+
-                    "BcCH3rRpUc/yIJ8OVgqNOdc4J9gYYx8tSs4ejIGV3hZYOijv0Ru/fMqOz4Ttk0za\n"+
-                    "1/Yx6h/vmwvnX52DrZtV3B75hsvlCtf30pzlvdVW6XBzwHPQnLPRxLU4Vc4CQuqe\n"+
-                    "AsN5zMpynNkpE9QPi8Q8Rzv4YjZJyHK6tXSn/B1Lm9afLP6Nm/DSVbmy7pCKyM9i\n"+
-                    "t7yi7s930bgFwUO+cMdyAz9CANhwEWqmhQIDAQAB\n"+
+                    "MIIBCgKCAQEAu231ha2n0uiL7bmEeYFipV7CyoCWkzgurlxr176dM4P0uDgi4Z8h\n"+
+                    "4oBLb7mE66+1GmuemQ4052BrPyXyJOHefWMjSo9I8fok2xhImzO/5rXcXyLXUwZ4\n"+
+                    "NljV+rU71D9v7KRt5GiJ+b7FdcZAH/CvJygCiA6U99VXzusp+Px/WOoERSDonyUx\n"+
+                    "1TsVQ+gblyqi7iSVzpVa7u/vCsDHoJhwcz2YQQJToEN05/AICbdTykDF8mjueuUN\n"+
+                    "PYyPr0gGFCq2LdJnM7iCkXhdwWCW/8oVUm+QuthZpOkY9CB1jfX196V+X39nimbi\n"+
+                    "Gng0Eag+Dpsj2MMop6iRecsI8V/cO5uSsQIDAQAB\n"+
                     "-----END RSA PUBLIC KEY-----";
 
+/*    -----BEGIN RSA PUBLIC KEY-----
+    MIIBCgKCAQEAu231ha2n0uiL7bmEeYFipV7CyoCWkzgurlxr176dM4P0uDgi4Z8h
+4oBLb7mE66+1GmuemQ4052BrPyXyJOHefWMjSo9I8fok2xhImzO/5rXcXyLXUwZ4
+    NljV+rU71D9v7KRt5GiJ+b7FdcZAH/CvJygCiA6U99VXzusp+Px/WOoERSDonyUx
+1TsVQ+gblyqi7iSVzpVa7u/vCsDHoJhwcz2YQQJToEN05/AICbdTykDF8mjueuUN
+    PYyPr0gGFCq2LdJnM7iCkXhdwWCW/8oVUm+QuthZpOkY9CB1jfX196V+X39nimbi
+    Gng0Eag+Dpsj2MMop6iRecsI8V/cO5uSsQIDAQAB
+-----END RSA PUBLIC KEY-----*/
+
     // AytGram's own production server RSA key.
-    static final String OWPENGRAM_RSA_KEY =
+/*    static final String OWPENGRAM_RSA_KEY =
         "-----BEGIN RSA PUBLIC KEY-----\n" +
         "MIIBCgKCAQEAxUi0fsjiop7kTI+c+ATHwIs+XPcircj9WL/tNASH45/phiIvxhPU\n" +
         "z4T6OgUfDVpQEC8SWCuq77aZAhnpZ0rfQ+h6vEv7X970wIAPT/hbyzekyWEFmH5Q\n" +
@@ -83,12 +92,12 @@ public class OwpengramServers {
         "jhaJ/40dXocrWpDQlJP2TZFwk5JF1Pbx/2mLr/asQapc/qbQP82b+iDLW8QIBT0f\n" +
         "+xi4Js4k7Qo9kZSuUHUCDzmJt6Z0USBxxp/tSZRVjWRaT9ORDrdyfb/mKFSt9BtC\n" +
         "B5VRJ1e0q7P/9/w21T0p9uV3eNXhnPnLFQIDAQAB\n" +
-        "-----END RSA PUBLIC KEY-----";
+        "-----END RSA PUBLIC KEY-----";*/
     // fingerprint == 0 -> native layer derives it from the PEM (see ConnectionsManager::applyServerConfig).
-    static final long OWPENGRAM_RSA_FINGERPRINT = 0;
+    static final long AYTGRAM_RSA_FINGERPRINT = 0;
 
     // Official Telegram production RSA key (restored from original Android source)
-    static final String TELEGRAM_RSA_KEY =
+/*    static final String TELEGRAM_RSA_KEY =
         "-----BEGIN RSA PUBLIC KEY-----\n" +
         "MIIBCgKCAQEA6LszBcC1LGzyr992NzE0ieY+BSaOW622Aa9Bd4ZHLl+TuFQ4lo4g\n" +
         "5nKaMBwK/BIb9xUfg0Q29/2mgIR6Zr9krM7HjuIcCzFvDtr+L0GQjae9H0pRB2OO\n" +
@@ -97,23 +106,23 @@ public class OwpengramServers {
         "t6N/byY9Nw9p21Og3AoXSL2q/2IJ1WRUhebgAdGVMlV1fkuOQoEzR7EdpqtQD9Cs\n" +
         "5+bfo3Nhmcyvk5ftB0WkJ9z6bNZ7yxrP8wIDAQAB\n" +
         "-----END RSA PUBLIC KEY-----";
-    static final long TELEGRAM_RSA_FINGERPRINT = 0xd09d1d85de64fd85L;
+    static final long TELEGRAM_RSA_FINGERPRINT = 0xd09d1d85de64fd85L;*/
 
     // --- Built-in servers ---
 
-    public static OwpengramServer owpengramServer() {
+    public static OwpengramServer aytgramServer() {
         OwpengramServer s = new OwpengramServer();
-        s.id                 = ID_OWPENGRAM;
+        s.id                 = ID_AYTGRAM;
         s.name               = "Server184";
-        s.description        = "Test server AytApp";
+        s.description        = "Test server AytGram";
         s.host               = DEFAULT_HOST;
         s.port               = DEFAULT_PORT;
         s.isOfficial         = true;
         s.isTelegram         = false;
         s.multiDc            = false;
-        s.mainDcId           = 1;
+        s.mainDcId           = 2;
         s.rsaPublicKey       = SERVER184_RSA_KEY;
-        s.rsaKeyFingerprint  = OWPENGRAM_RSA_FINGERPRINT;
+        s.rsaKeyFingerprint  = AYTGRAM_RSA_FINGERPRINT;
         // Whatever the operator has since set on the server itself wins over
         // the shipped defaults -- see refreshServersInfo(). Only name,
         // description and logo: host/port/key above stay compiled-in.
@@ -121,7 +130,7 @@ public class OwpengramServers {
         return s;
     }
 
-    public static OwpengramServer telegramServer() {
+/*    public static OwpengramServer telegramServer() {
         OwpengramServer s = new OwpengramServer();
         s.id                 = ID_TELEGRAM;
         s.name               = "Telegram";
@@ -135,14 +144,14 @@ public class OwpengramServers {
         s.rsaPublicKey       = TELEGRAM_RSA_KEY;
         s.rsaKeyFingerprint  = TELEGRAM_RSA_FINGERPRINT;
         return s;
-    }
+    }*/
 
     // --- Server list ---
 
     public static List<OwpengramServer> listServers() {
         List<OwpengramServer> result = new ArrayList<>();
-        result.add(owpengramServer());
-        result.add(telegramServer());
+        result.add(aytgramServer());
+        /*result.add(telegramServer());*/
         result.addAll(loadCustomServers());
         return result;
     }
@@ -368,18 +377,19 @@ public class OwpengramServers {
         if (server == null) return;
         final String key;
         final long fingerprint;
-        if (server.isTelegram) {
+
+/*        if (server.isTelegram) {
             key = TELEGRAM_RSA_KEY;
             fingerprint = TELEGRAM_RSA_FINGERPRINT;
-        } else if (server.rsaPublicKey != null && !server.rsaPublicKey.isEmpty()) {
+        } else*/ if (server.rsaPublicKey != null && !server.rsaPublicKey.isEmpty()) {
             // Custom server with its own RSA key. Pass fingerprint 0 so the native
             // layer derives it from the PEM (we can't compute it in Java).
             key = server.rsaPublicKey;
             fingerprint = (server.rsaKeyFingerprint != 0) ? server.rsaKeyFingerprint : 0;
         } else {
             // No key provided -> shared default owpengram key (fingerprint known).
-            key = OWPENGRAM_RSA_KEY;
-            fingerprint = OWPENGRAM_RSA_FINGERPRINT;
+            key = SERVER184_RSA_KEY;
+            fingerprint = AYTGRAM_RSA_FINGERPRINT;
         }
         int mainDc = server.mainDcId > 0
                 ? server.mainDcId

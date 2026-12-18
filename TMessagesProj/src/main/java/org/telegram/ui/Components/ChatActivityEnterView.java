@@ -5150,7 +5150,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             }
         }
 
-        if (parentFragment != null && delegate != null && ChatObject.isMonoForum(parentFragment.getCurrentChat())) {
+        if (BuildVars.PREMIUM_ENABLED && parentFragment != null && delegate != null && ChatObject.isMonoForum(parentFragment.getCurrentChat())) {
             options.add(R.drawable.input_suggest_paid_24, getString(R.string.PostSuggestionsSendWithOffer), () -> {
                 if (messageSendPreview != null) {
                     messageSendPreview.dismiss(false);

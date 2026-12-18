@@ -35,7 +35,7 @@ public class UserConfig extends BaseController {
     // std::vector-backed account list (kMaxTotalAccounts there is 1000) --
     // kept far more conservative here to avoid growing every one of those
     // arrays/loops 100x on a battery/memory-constrained device.
-    public final static int MAX_ACCOUNT_COUNT = 50;
+    public final static int MAX_ACCOUNT_COUNT = 5;
 
     private final Object sync = new Object();
     private volatile boolean configLoaded;
