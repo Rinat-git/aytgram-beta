@@ -103,8 +103,8 @@ public class FilesMigrationService extends Service {
         }
 
         File newPath = ApplicationLoader.applicationContext.getExternalFilesDir(null);
-        File telegramPath = new File(newPath, "OwpenGram");
-        File oldPath = new File(path, "OwpenGram");
+        File telegramPath = new File(newPath, "AytGram");
+        File oldPath = new File(path, "AytGram");
 
         totalFilesCount = getFilesCount(oldPath);
 
@@ -210,7 +210,7 @@ public class FilesMigrationService extends Service {
                     }
                 }
             }
-            File oldDirectory = new File(path, "OwpenGram");
+            File oldDirectory = new File(path, "AytGram");
             hasOldFolder = oldDirectory.exists();
         }
         if (hasOldFolder) {

@@ -41,7 +41,7 @@ public class OwpengramServers {
     public static final String ID_OWPENGRAM = "AytApp184";
     public static final String ID_TELEGRAM  = "telegram";
 
-    /** Public repository of the OwpenGram server, opened from the settings entry. */
+    /** Public repository of the AytGram server, opened from the settings entry. */
     public static final String SERVER_REPO_URL = "https://github.com/owpengram/owpengram-server";
 
     // Fired whenever the stored custom-server list changes (add/update/remove,
@@ -74,7 +74,7 @@ public class OwpengramServers {
                     "t7yi7s930bgFwUO+cMdyAz9CANhwEWqmhQIDAQAB\n"+
                     "-----END RSA PUBLIC KEY-----";
 
-    // OwpenGram's own production server RSA key.
+    // AytGram's own production server RSA key.
     static final String OWPENGRAM_RSA_KEY =
         "-----BEGIN RSA PUBLIC KEY-----\n" +
         "MIIBCgKCAQEAxUi0fsjiop7kTI+c+ATHwIs+XPcircj9WL/tNASH45/phiIvxhPU\n" +
@@ -306,7 +306,7 @@ public class OwpengramServers {
     /**
      * Whether the account's current server is the official Telegram network.
      * Used to hide Telegram-specific help entries (Ask a Question, Telegram FAQ /
-     * Features, Privacy Policy) on OwpenGram and other servers, where they don't apply.
+     * Features, Privacy Policy) on AytGram and other servers, where they don't apply.
      */
     public static boolean serverIsOfficialTelegram(int accountNum) {
         OwpengramServer s = getServerForAccount(accountNum);
@@ -691,7 +691,7 @@ public class OwpengramServers {
      * handshake is verified against; a wrong name or icon is merely wrong,
      * not dangerous.
      *
-     * The Telegram server is skipped -- it is not an OwpenGram backend and
+     * The Telegram server is skipped -- it is not an AytGram backend and
      * has no such endpoint. Fire-and-forget: one round at a time, and any
      * failure silently keeps the stored values.
      */

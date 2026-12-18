@@ -25,7 +25,7 @@ public class NotificationsService extends Service {
 
     public static final int NOTIFICATION_ID = 36;
 
-    // OwpenGram: the keep-alive notification shows one little face instead of
+    // AytGram: the keep-alive notification shows one little face instead of
     // a dry "Keep-Alive Service" title -- owls first (Owpi), then a few friends.
     // A new one is picked every time the service starts.
     private static final String[] FACES = new String[]{

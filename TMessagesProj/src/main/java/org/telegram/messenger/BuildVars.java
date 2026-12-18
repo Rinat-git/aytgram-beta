@@ -27,7 +27,7 @@ public class BuildVars {
     public static boolean CHECK_UPDATES = true;
     public static boolean NO_SCOPED_STORAGE = Build.VERSION.SDK_INT <= 29;
     public static String BUILD_VERSION_STRING = BuildConfig.BUILD_VERSION_STRING;
-    // The OwpenGram release as a code: N * 1000 + M for tag "ON.M" (O10 = 10000,
+    // The AytGram release as a code: N * 1000 + M for tag "ON.M" (O10 = 10000,
     // O10.1 = 10001). 0 is a local dev build. owpengramBuildLabel() shows it.
     public static int OWPENGRAM_BUILD = BuildConfig.OWPENGRAM_BUILD;
 
@@ -53,7 +53,7 @@ public class BuildVars {
 
     public static String HUAWEI_APP_ID = "101184875";
 
-    // OwpenGram has no FCM push infra — keep MTProto alive in background via foreground service.
+    // AytGram has no FCM push infra — keep MTProto alive in background via foreground service.
     public static boolean FORCE_BACKGROUND_WORK = true;
 
     // You can use this flag to disable Google Play Billing (If you're making fork and want it to be in Google Play)

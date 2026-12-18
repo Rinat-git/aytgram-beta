@@ -607,42 +607,42 @@ public class LocaleController {
         languages.add(localeInfo);
         languagesDict.put(localeInfo.shortName, localeInfo);
 
-        localeInfo = new LocaleInfo();
+/*        localeInfo = new LocaleInfo();
         localeInfo.name = "Italiano";
         localeInfo.nameEnglish = "Italian";
         localeInfo.shortName = localeInfo.pluralLangCode = "it";
         localeInfo.pathToFile = null;
         localeInfo.builtIn = true;
         languages.add(localeInfo);
-        languagesDict.put(localeInfo.shortName, localeInfo);
+        languagesDict.put(localeInfo.shortName, localeInfo);*/
 
-        localeInfo = new LocaleInfo();
+/*        localeInfo = new LocaleInfo();
         localeInfo.name = "Español";
         localeInfo.nameEnglish = "Spanish";
         localeInfo.shortName = localeInfo.pluralLangCode = "es";
         localeInfo.builtIn = true;
         languages.add(localeInfo);
-        languagesDict.put(localeInfo.shortName, localeInfo);
+        languagesDict.put(localeInfo.shortName, localeInfo);*/
 
-        localeInfo = new LocaleInfo();
+/*        localeInfo = new LocaleInfo();
         localeInfo.name = "Deutsch";
         localeInfo.nameEnglish = "German";
         localeInfo.shortName = localeInfo.pluralLangCode = "de";
         localeInfo.pathToFile = null;
         localeInfo.builtIn = true;
         languages.add(localeInfo);
-        languagesDict.put(localeInfo.shortName, localeInfo);
+        languagesDict.put(localeInfo.shortName, localeInfo);*/
 
-        localeInfo = new LocaleInfo();
+/*        localeInfo = new LocaleInfo();
         localeInfo.name = "Nederlands";
         localeInfo.nameEnglish = "Dutch";
         localeInfo.shortName = localeInfo.pluralLangCode = "nl";
         localeInfo.pathToFile = null;
         localeInfo.builtIn = true;
         languages.add(localeInfo);
-        languagesDict.put(localeInfo.shortName, localeInfo);
+        languagesDict.put(localeInfo.shortName, localeInfo);*/
 
-        localeInfo = new LocaleInfo();
+/*        localeInfo = new LocaleInfo();
         localeInfo.name = "العربية";
         localeInfo.nameEnglish = "Arabic";
         localeInfo.shortName = localeInfo.pluralLangCode = "ar";
@@ -650,34 +650,34 @@ public class LocaleController {
         localeInfo.builtIn = true;
         localeInfo.isRtl = true;
         languages.add(localeInfo);
-        languagesDict.put(localeInfo.shortName, localeInfo);
+        languagesDict.put(localeInfo.shortName, localeInfo);*/
 
-        localeInfo = new LocaleInfo();
+/*        localeInfo = new LocaleInfo();
         localeInfo.name = "Português (Brasil)";
         localeInfo.nameEnglish = "Portuguese (Brazil)";
         localeInfo.shortName = localeInfo.pluralLangCode = "pt_br";
         localeInfo.pathToFile = null;
         localeInfo.builtIn = true;
         languages.add(localeInfo);
-        languagesDict.put(localeInfo.shortName, localeInfo);
+        languagesDict.put(localeInfo.shortName, localeInfo);*/
 
-        localeInfo = new LocaleInfo();
+/*        localeInfo = new LocaleInfo();
         localeInfo.name = "한국어";
         localeInfo.nameEnglish = "Korean";
         localeInfo.shortName = localeInfo.pluralLangCode = "ko";
         localeInfo.pathToFile = null;
         localeInfo.builtIn = true;
         languages.add(localeInfo);
-        languagesDict.put(localeInfo.shortName, localeInfo);
+        languagesDict.put(localeInfo.shortName, localeInfo);*/
 
-        localeInfo = new LocaleInfo();
+/*        localeInfo = new LocaleInfo();
         localeInfo.name = "Українська";
         localeInfo.nameEnglish = "Ukrainian";
         localeInfo.shortName = localeInfo.pluralLangCode = "uk";
         localeInfo.pathToFile = null;
         localeInfo.builtIn = true;
         languages.add(localeInfo);
-        languagesDict.put(localeInfo.shortName, localeInfo);
+        languagesDict.put(localeInfo.shortName, localeInfo);*/
 
         localeInfo = new LocaleInfo();
         localeInfo.name = "Русский";
@@ -3380,8 +3380,8 @@ public class LocaleController {
     }
 
     /**
-     * OwpenGram: cloud language packs are pulled from the server. This used to be
-     * disabled because official Telegram lang packs overwrote OwpenGram's branded
+     * AytGram: cloud language packs are pulled from the server. This used to be
+     * disabled because official Telegram lang packs overwrote AytGram's branded
      * strings with stock "Telegram" wording; the server now re-brands every
      * langpack string before serving it (see branding.UserVisibleText in
      * owpengram-server), so that risk no longer applies. Mirrors the desktop

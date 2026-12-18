@@ -828,7 +828,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         }
 
         // Only show the Premium section (Premium/Stars/TON/Business/Gift) for servers
-        // that implement these features (Telegram). OwpenGram and custom
+        // that implement these features (Telegram). AytGram and custom
         // single-servers don't, so hide the whole block there.
         if (BuildVars.PREMIUM_ENABLED) {
             boolean serverPremium = org.telegram.owpengram.OwpengramServers.serverSupportsPremium(currentAccount);
@@ -1097,7 +1097,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             // 0 is a local dev build.
             versionName += BuildVars.OWPENGRAM_BUILD > 0 ? "_O" + BuildVars.owpengramBuildLabel(BuildVars.OWPENGRAM_BUILD) : "_dev";
 
-            return "OwpenGram " + String.format(Locale.US, "v%s (%d)\n%s", versionName, code, abi);
+            return "AytGram " + String.format(Locale.US, "v%s (%d)\n%s", versionName, code, abi);
         } catch (Exception e) {
             FileLog.e(e);
         }

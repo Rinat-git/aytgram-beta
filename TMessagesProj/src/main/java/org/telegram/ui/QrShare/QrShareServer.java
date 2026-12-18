@@ -7,6 +7,7 @@ import android.text.TextUtils;
 import androidx.annotation.Nullable;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.ContactsController;
 import org.telegram.messenger.FileLog;
@@ -148,8 +149,8 @@ final class QrShareServer implements NotificationCenter.NotificationCenterDelega
             applyTheme(cached);
             view.setInstantTheme(false);
         }
-        view.setThemeEditable(link.themeEditable);
-        if (link.themeEditable) {
+        view.setThemeEditable(BuildVars.PREMIUM_ENABLED && link.themeEditable);
+        if (BuildVars.PREMIUM_ENABLED && link.themeEditable) {
             view.setGiftsOwner(link.peerId);
         }
         if (!link.self) {

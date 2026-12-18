@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="ShowTranslateButton">Show Translate Button 123123</string>
+
     <string name="AppName">AytGram</string>
     <string name="AppNameBeta">AytGram Beta</string>
     <string name="LanguageName">Русский</string>

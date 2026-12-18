@@ -246,7 +246,7 @@ android {
 }
 
 
-// OwpenGram release: "N" or "N.M" (tag ON / ON.M). The app compares one number,
+// AytGram release: "N" or "N.M" (tag ON / ON.M). The app compares one number,
 // the release code N * 1000 + M, so O10 < O10.1 < O10.2 < O11.
 def owpengramBuildCode(String value) {
     def match = (value.trim() =~ /^(\d+)(?:\.(\d+))?$/)
