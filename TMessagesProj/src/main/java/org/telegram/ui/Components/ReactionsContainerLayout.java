@@ -1437,6 +1437,7 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
             TLRPC.messages_AvailableEffects effects = messagesController.getAvailableEffects();
             if (effects != null) {
                 for (int i = 0; i < effects.effects.size(); i++) {
+                    if (!BuildVars.PREMIUM_ENABLED && effects.effects.get(i).premium_required) continue;
                     ReactionsLayoutInBubble.VisibleReaction visibleReaction = ReactionsLayoutInBubble.VisibleReaction.fromTL(effects.effects.get(i));
                     if (!hashSet.contains(visibleReaction)) {
                         hashSet.add(visibleReaction);
