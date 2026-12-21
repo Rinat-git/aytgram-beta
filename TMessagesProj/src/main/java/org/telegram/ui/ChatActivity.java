@@ -34008,7 +34008,7 @@ public class ChatActivity extends BaseFragment implements
             chatActivityEnterView.setFieldFocused();
         }
 
-        if (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.rich_message != null) {
+        if (BuildVars.RICH_EDITOR_ENABLED && messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.rich_message != null) {
             presentFragment(
                 new RichEditor(messageObject.messageOwner.rich_message)
                     .setChatActivity(this)

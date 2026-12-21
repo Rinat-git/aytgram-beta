@@ -31,6 +31,8 @@ public class BuildVars {
     public static final boolean DEBUG_MENU_ENABLED = false;
     public static final boolean PERSONAL_CHANNEL_ENABLED = false;
     public static final boolean ROUND_VIDEO_WATERMARK_ENABLED = false;
+    public static final boolean AI_EDITOR_ENABLED = false;
+    public static boolean RICH_EDITOR_ENABLED = false;
     public static boolean USE_CLOUD_STRINGS = true;
     public static boolean CHECK_UPDATES = true;
     public static boolean NO_SCOPED_STORAGE = Build.VERSION.SDK_INT <= 29;

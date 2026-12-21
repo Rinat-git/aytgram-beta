@@ -50,6 +50,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.Emoji;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
@@ -632,6 +633,7 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
                 new RichAIComposeSheet(getContext(), currentAccount, getResourceProvider(), richMessage -> listView.addRichMessage(richMessage)).show();
             }
         });
+        aiButton.setVisibility(BuildVars.AI_EDITOR_ENABLED ? View.VISIBLE : View.GONE);
 
         final FrameLayout blocksContainer2 = new FrameLayout(context);
         blocksContainer2.setClipToPadding(false);
@@ -985,6 +987,7 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
         aiStyleButton.setContentDescription(getString(R.string.AIEditor));
         aiStyleButton.setOnClickListener(v -> onAiStyleSelection());
         formattingLayout1.addView(aiStyleButton, LayoutHelper.createLinear(38, 38, Gravity.CENTER_VERTICAL));
+        aiStyleButton.setVisibility(BuildVars.AI_EDITOR_ENABLED ? View.VISIBLE : View.GONE);
 
         final int sendIcon = editingMessageObject != null ? R.drawable.input_done : (isInScheduleMode() ? R.drawable.input_schedule : R.drawable.send_plane_24);
         sendButton = new ChatActivityEnterView.SendButton(context, sendIcon, getResourceProvider(), true) {
