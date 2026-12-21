@@ -3800,8 +3800,8 @@ public class QrShareView extends View {
             logo.setBounds((int) (lcx - lr + pad), (int) (lcy - lr + pad), (int) (lcx + lr - pad), (int) (lcy + lr - pad));
             logo.draw(c);
             c.restore();
-/*            if (lp < 1f) c.restore();
-            c.restore();*/
+            if (lp < 1f) c.restore();
+            c.restore();
         }
         // username: stock layout (condensed bold, "@" glyph drawable, 30/25/19dp until it fits)
         final StaticLayout name = nameLayout((int) cw);
