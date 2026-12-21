@@ -571,7 +571,7 @@ public class ContactsActivity extends BaseFragment implements FactorAnimator.Tar
                             }
                             Bundle args = new Bundle();
                             presentFragment(new GroupCreateActivity(args), false);
-                        } else if (row == 1) {
+                        } else if (row == 1 && BuildVars.CHANNEL_CREATE_ENABLED) {
                             if (MessagesController.getInstance(currentAccount).isFrozen()) {
                                 AccountFrozenAlert.show(currentAccount);
                                 return;

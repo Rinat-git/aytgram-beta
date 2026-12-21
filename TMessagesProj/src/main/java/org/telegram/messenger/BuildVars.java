@@ -23,6 +23,14 @@ public class BuildVars {
     public static boolean DEBUG_PRIVATE_VERSION = BuildConfig.DEBUG_PRIVATE_VERSION;
     public static final boolean PREMIUM_ENABLED = false;
     public static final boolean WALLET_ENABLED = false;
+    public static final boolean CHANNEL_CREATE_ENABLED = false;
+    public static final boolean FOLDERS_SETTINGS_ENABLED = false;
+    public static final boolean POWER_SAVING_SETTINGS_ENABLED = false;
+    public static final boolean APP_ICONS_ENABLED = false;
+    public static final boolean PRIVACY_SETTINGS_ENABLED = false;
+    public static final boolean DEBUG_MENU_ENABLED = false;
+    public static final boolean PERSONAL_CHANNEL_ENABLED = false;
+    public static final boolean ROUND_VIDEO_WATERMARK_ENABLED = false;
     public static boolean USE_CLOUD_STRINGS = true;
     public static boolean CHECK_UPDATES = true;
     public static boolean NO_SCOPED_STORAGE = Build.VERSION.SDK_INT <= 29;

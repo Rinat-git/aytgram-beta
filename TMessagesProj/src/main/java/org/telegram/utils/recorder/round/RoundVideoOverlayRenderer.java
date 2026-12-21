@@ -9,6 +9,7 @@ import android.util.Size;
 import androidx.annotation.NonNull;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.R;
 import org.telegram.ui.Components.RLottieNative;
 
@@ -582,7 +583,7 @@ final class RoundVideoOverlayRenderer {
     }
 
     private void renderWatermarks() {
-        if (!compositionEnabled || watermarkProgram == null) return;
+        if (!BuildVars.ROUND_VIDEO_WATERMARK_ENABLED || !compositionEnabled || watermarkProgram == null) return;
         GLES20.glEnable(GLES20.GL_BLEND);
         GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA);
 

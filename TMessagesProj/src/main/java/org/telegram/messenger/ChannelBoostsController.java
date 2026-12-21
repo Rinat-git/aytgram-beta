@@ -64,7 +64,7 @@ public class ChannelBoostsController {
     }
 
     public void userCanBoostChannel(long dialogId, TL_stories.TL_premium_boostsStatus boostsStatus, Utilities.Callback<CanApplyBoost> consumer) {
-        if (true) return;
+        if (!BuildVars.PREMIUM_ENABLED) return;
         CanApplyBoost canApplyBoost = new CanApplyBoost();
         canApplyBoost.currentPeer = messagesController.getPeer(dialogId);
         canApplyBoost.currentDialogId = dialogId;
@@ -85,7 +85,7 @@ public class ChannelBoostsController {
     }
 
     public void applyBoost(long dialogId, int slot, Utilities.Callback<TL_stories.TL_premium_myBoosts> onDone, Utilities.Callback<TLRPC.TL_error> onError) {
-        if (true) return;
+        if (!BuildVars.PREMIUM_ENABLED) return;
         BoostRepository.applyBoost(-dialogId, Arrays.asList(slot), onDone, onError);
     }
 

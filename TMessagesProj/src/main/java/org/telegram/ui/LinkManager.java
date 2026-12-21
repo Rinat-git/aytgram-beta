@@ -259,6 +259,7 @@ public class LinkManager {
                 return true;
             }
             if ("channel".equalsIgnoreCase(second)) {
+                if (!BuildVars.CHANNEL_CREATE_ENABLED) return true;
                 SharedPreferences preferences = MessagesController.getGlobalMainSettings();
                 if (!BuildVars.DEBUG_VERSION && preferences.getBoolean("channel_intro", false)) {
                     Bundle args = new Bundle();
@@ -372,7 +373,7 @@ public class LinkManager {
             return true;
         }
         if ("folders".equalsIgnoreCase(first)) { // open_settings = 4;
-
+            if (!BuildVars.FOLDERS_SETTINGS_ENABLED) return true;
             final FiltersSetupActivity f = new FiltersSetupActivity();
             presentFragment(new FiltersSetupActivity());
 
@@ -602,7 +603,7 @@ public class LinkManager {
                 scrollTo("numberRow");
             if ("username".equalsIgnoreCase(second))
                 scrollTo("usernameRow");
-            if ("channel".equalsIgnoreCase(second))
+            if (BuildVars.PERSONAL_CHANNEL_ENABLED && "channel".equalsIgnoreCase(second))
                 scrollTo("channelRow");
             if ("add-account".equalsIgnoreCase(second))
                 scrollTo("addAccountRow");
@@ -754,7 +755,7 @@ public class LinkManager {
                 scrollTo("clearDraftsRow");
                 return true;
             }
-
+            if (!BuildVars.PRIVACY_SETTINGS_ENABLED) return true;
             if (!TextUtils.isEmpty(third) && "blocked".equalsIgnoreCase(second)) {
                 presentFragment(new PrivacyUsersActivity());
                 return true;
@@ -1189,7 +1190,7 @@ public class LinkManager {
                 scrollTo("liteModeRow");
             if ("stickers-and-emoji".equalsIgnoreCase(second))
                 scrollTo("stickersRow");
-            if ("app-icon".equalsIgnoreCase(second))
+            if (BuildVars.APP_ICONS_ENABLED && "app-icon".equalsIgnoreCase(second))
                 scrollTo("appIconSelectorRow");
             if ("tap-for-next-media".equalsIgnoreCase(second))
                 scrollTo("nextMediaTapRow");
@@ -1198,6 +1199,7 @@ public class LinkManager {
         }
 
         if ("power-saving".equalsIgnoreCase(first)) {
+            if (!BuildVars.POWER_SAVING_SETTINGS_ENABLED) return true;
             final LiteModeSettingsActivity f = new LiteModeSettingsActivity();
             presentFragment(f);
             if ("videos".equalsIgnoreCase(second))

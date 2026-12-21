@@ -194,7 +194,10 @@ public final class TelegramQRCodeWriter {
       centerDrawable.setBounds(imageX, imageX, imageX + imageSize, imageX + imageSize);
       centerDrawable.draw(canvas);
     } else {
-      Bitmap icon = SvgHelper.getBitmap(readRes(R.raw.qr_logo), imageSize, imageSize, false);
+      Bitmap src = android.graphics.BitmapFactory.decodeResource(
+              org.telegram.messenger.ApplicationLoader.applicationContext.getResources(),
+              R.drawable.qr_logo_aytgram_color);
+      Bitmap icon = Bitmap.createScaledBitmap(src, imageSize, imageSize, true);
       canvas.drawBitmap(icon, imageX, imageX, null);
       icon.recycle();
     }

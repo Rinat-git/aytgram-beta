@@ -13,6 +13,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.DocumentObject;
 import org.telegram.messenger.ImageLocation;
 import org.telegram.messenger.LocaleController;
@@ -116,7 +117,7 @@ public class DialogsRequestedEmptyCell extends LinearLayout implements Notificat
         if (requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast) {
             titleView.setText(LocaleController.getString(R.string.NoSuchChannels));
             subtitleView.setText(LocaleController.getString(R.string.NoSuchChannelsInfo));
-            buttonView.setVisibility(View.VISIBLE);
+            buttonView.setVisibility(BuildVars.CHANNEL_CREATE_ENABLED ? View.VISIBLE : View.GONE);
             buttonView.setText(LocaleController.getString(R.string.CreateChannelForThis));
         } else if (requestPeerType instanceof TLRPC.TL_requestPeerTypeChat) {
             titleView.setText(LocaleController.getString(R.string.NoSuchGroups));

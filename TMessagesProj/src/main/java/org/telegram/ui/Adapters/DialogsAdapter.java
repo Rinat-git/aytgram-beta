@@ -1802,7 +1802,8 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
             itemInternals.add(new ItemInternal(VIEW_TYPE_HEADER));
         }
 
-        if ((requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast || requestPeerType instanceof TLRPC.TL_requestPeerTypeChat) && dialogsCount > 0) {
+        if (((requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast && BuildVars.CHANNEL_CREATE_ENABLED)
+                || requestPeerType instanceof TLRPC.TL_requestPeerTypeChat) && dialogsCount > 0) {
             itemInternals.add(new ItemInternal(VIEW_TYPE_TEXT));
         }
 

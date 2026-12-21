@@ -3375,7 +3375,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                     dids.add(MessagesStorage.TopicKey.of(dialogId, 0));
                     didSelectDialogs(null, dids, null, false, true, 0, 0, null);
                 }
-            } else if (open_settings == 7 || open_settings == 8 || open_settings == 9) {
+            } else if ((open_settings == 7 || open_settings == 8 || open_settings == 9) && BuildVars.DEBUG_MENU_ENABLED ) {
                 CharSequence bulletinText = null;
                 boolean can = BuildVars.DEBUG_PRIVATE_VERSION; // TODO: check source
                 if (!can) {
@@ -3405,7 +3405,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                     fragment = new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC);
                 } else if (open_settings == 3) {
                     fragment = new SessionsActivity(0);
-                } else if (open_settings == 4) {
+                } else if (open_settings == 4 && BuildVars.FOLDERS_SETTINGS_ENABLED) {
                     fragment = new FiltersSetupActivity();
                 } else if (open_settings == 5) {
                     fragment = new ActionIntroActivity(ActionIntroActivity.ACTION_TYPE_CHANGE_PHONE_NUMBER);
@@ -3416,9 +3416,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                     fragment = new LanguageSelectActivity();
                 } else if (open_settings == 11) {
                     fragment = new AutoDeleteMessagesActivity();
-                } else if (open_settings == 12) {
+                } else if (open_settings == 12 && BuildVars.PRIVACY_SETTINGS_ENABLED) {
                     fragment = new PrivacySettingsActivity();
-                } else if (open_settings == 14) {
+                } else if (open_settings == 14 && BuildVars.PRIVACY_SETTINGS_ENABLED) {
                     fragment = new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_PHONE);
                 } else if (open_settings == 15) {
 

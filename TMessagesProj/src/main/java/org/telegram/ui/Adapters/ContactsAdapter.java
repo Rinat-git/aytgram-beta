@@ -24,6 +24,7 @@ import androidx.collection.LongSparseArray;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.ContactsController;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
@@ -270,7 +271,7 @@ public class ContactsAdapter extends RecyclerListView.SectionsAdapter {
                 } else if (needPhonebook) {
                     return row < 2;
                 } else {
-                    return row < 3;
+                    return row < (BuildVars.CHANNEL_CREATE_ENABLED ? 3 : 2);
                 }
             } else {
                 if (isEmpty) {
@@ -362,7 +363,7 @@ public class ContactsAdapter extends RecyclerListView.SectionsAdapter {
         } else {
             if (section == 0) {
                 if (isEmpty) {
-                    return (includeSearch ? 1 : 0) + 2;
+                    return (includeSearch ? 1 : 0) + ((BuildVars.CHANNEL_CREATE_ENABLED || needPhonebook || isAdmin) ? 2 : 1);
                 }
 
                 if (isAdmin) {
@@ -370,7 +371,7 @@ public class ContactsAdapter extends RecyclerListView.SectionsAdapter {
                 } else if (needPhonebook) {
                     return (includeSearch ? 1 : 0) + 4;
                 } else {
-                    return (includeSearch ? 1 : 0) + 4;
+                    return (includeSearch ? 1 : 0) + (BuildVars.CHANNEL_CREATE_ENABLED ? 4 : 3);
                 }
             } else {
                 if (isEmpty) {
@@ -508,7 +509,7 @@ public class ContactsAdapter extends RecyclerListView.SectionsAdapter {
                         }
                         int cellHeight = AndroidUtilities.dp(50);
                         int totalHeight = onlyUsers != 0 ? 0 : cellHeight + AndroidUtilities.dp(30);
-                        if (!isAdmin && !needPhonebook) {
+                        if (!isAdmin && !needPhonebook && BuildVars.CHANNEL_CREATE_ENABLED) {
                             totalHeight += cellHeight;
                         }
 
@@ -689,10 +690,10 @@ public class ContactsAdapter extends RecyclerListView.SectionsAdapter {
                         return isEmpty ? SHADOW_CELL : (sortType == SORT_TYPE_BY_NAME || sortType == SORT_TYPE_BY_TIME ? HEADER_CELL : GRAY_CELL);
                     }
                 } else {
-                    if (position == 2) {
+                    if (position == (BuildVars.CHANNEL_CREATE_ENABLED ? 2 : 1)) {
                         return SHADOW_CELL;
                     }
-                    if (position == 3) {
+                    if (position == (BuildVars.CHANNEL_CREATE_ENABLED ? 3 : 2)) {
                         return isEmpty ? SHADOW_CELL : (sortType == SORT_TYPE_BY_NAME || sortType == SORT_TYPE_BY_TIME ? HEADER_CELL : GRAY_CELL);
                     }
                 }

@@ -9515,11 +9515,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 updateAutoDeleteItem();
                 updateTtlIcon();
-                if (profileChannelMessageFetcher == null && !isSettings()) {
+                if (BuildVars.PERSONAL_CHANNEL_ENABLED) { if (profileChannelMessageFetcher == null && !isSettings()) {
                     profileChannelMessageFetcher = new ProfileChannelCell.ChannelMessageFetcher(currentAccount);
                     profileChannelMessageFetcher.subscribe(() -> updateListAnimated(false));
                     profileChannelMessageFetcher.fetch(userInfo);
-                }
+                } }
                 if (!isSettings()) {
                     ProfileBirthdayEffect.BirthdayEffectFetcher oldFetcher = birthdayFetcher;
                     birthdayFetcher = ProfileBirthdayEffect.BirthdayEffectFetcher.of(currentAccount, userInfo, birthdayFetcher);
@@ -9581,7 +9581,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
         } else if (id == NotificationCenter.updateSearchSettings) {
             if (searchAdapter != null) {
-                searchAdapter.searchArray = searchAdapter.onCreateSearchArray(ProfileActivity.this);
+                searchAdapter.searchArray = searchAdapter.hideDisabled(searchAdapter.onCreateSearchArray(ProfileActivity.this));
                 searchAdapter.recentSearches.clear();
                 searchAdapter.updateSearchArray();
                 searchAdapter.search(searchAdapter.lastSearchString);
@@ -10628,14 +10628,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (sharedMediaLayout != null) {
             sharedMediaLayout.setUserInfo(userInfo);
         }
-        if (profileChannelMessageFetcher == null) {
+        if (BuildVars.PERSONAL_CHANNEL_ENABLED) { if (profileChannelMessageFetcher == null) {
             profileChannelMessageFetcher = channelMessageFetcher;
         }
         if (profileChannelMessageFetcher == null) {
             profileChannelMessageFetcher = new ProfileChannelCell.ChannelMessageFetcher(currentAccount);
         }
         profileChannelMessageFetcher.subscribe(() -> updateListAnimated(false));
-        profileChannelMessageFetcher.fetch(userInfo);
+        profileChannelMessageFetcher.fetch(userInfo); }
         if (birthdayFetcher == null) {
             birthdayFetcher = birthdayAssetsFetcher;
         }
@@ -10962,7 +10962,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     unofficialSecurityRiskDividerRow = rowCount++;
                 }
 
-                if (userInfo != null && (userInfo.flags2 & 64) != 0 && (profileChannelMessageFetcher == null || !profileChannelMessageFetcher.loaded || !profileChannelMessageFetcher.messageObjects.isEmpty())) {
+                if (BuildVars.PERSONAL_CHANNEL_ENABLED && userInfo != null && (userInfo.flags2 & 64) != 0 && (profileChannelMessageFetcher == null || !profileChannelMessageFetcher.loaded || !profileChannelMessageFetcher.messageObjects.isEmpty())) {
                     final TLRPC.Chat channel = getMessagesController().getChat(userInfo.personal_channel_id);
                     if (channel != null && (ChatObject.isPublic(channel) || !ChatObject.isNotInChat(channel))) {
                         channelRow = rowCount++;
@@ -14557,8 +14557,24 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             this.fragment = fragment;
             this.currentAccount = fragment.getCurrentAccount();
             mContext = context;
-            searchArray = onCreateSearchArray(fragment);
+            searchArray = hideDisabled(onCreateSearchArray(fragment));
             updateSearchArray();
+        }
+
+        private static SearchResult[] hideDisabled(SearchResult[] arr) {
+            final String privacy = getString(R.string.PrivacySettings);
+            for (int i = 0; i < arr.length; i++) {
+                final SearchResult r = arr[i];
+                if (r == null) continue;
+                final String parent = (r.path != null && r.path.length > 0) ? r.path[0] : null;
+                final boolean hide =
+                        (!BuildVars.PRIVACY_SETTINGS_ENABLED && (privacy.equals(r.searchTitle) || privacy.equals(parent))) ||
+                                (!BuildVars.FOLDERS_SETTINGS_ENABLED && (r.guid == 700 || r.guid == 701)) ||
+                                (!BuildVars.POWER_SAVING_SETTINGS_ENABLED && r.guid >= 900 && r.guid <= 914) ||
+                                (!BuildVars.APP_ICONS_ENABLED && (r.guid == 324 || r.guid == 812));
+                if (hide) arr[i] = null;
+            }
+            return arr;
         }
 
         private void updateSearchArray() {

@@ -401,11 +401,11 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
         items.add(UItem.asShadow(birthdayInfo));
 
         channelRow = items.size();
-        if (channel == null) {
+        if (BuildVars.PERSONAL_CHANNEL_ENABLED) { if (channel == null) {
             items.add(SettingsActivity.SettingCell.Factory.of(BUTTON_CHANNEL, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.msg_filled_menu_channels, getString(R.string.EditProfileChannelTitle), null, getString(R.string.EditProfileChannelAdd)));
         } else {
             items.add(SettingsActivity.SettingCell.Factory.of(BUTTON_CHANNEL, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.msg_filled_menu_channels, getString(R.string.EditProfileChannelTitle), channel.title));
-        }
+        } }
         if (BuildVars.PREMIUM_ENABLED && hadHours) {
             items.add(SettingsActivity.SettingCell.Factory.of(BUTTON_HOURS, IconBackgroundColors.ORANGE_DEEP.top, IconBackgroundColors.ORANGE_DEEP.bottom, R.drawable.filled_premium_hours, getString(R.string.EditProfileHours)));
         }
@@ -594,13 +594,13 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
     @Override
     public void onResume() {
         super.onResume();
-        channels.invalidate();
+        if (BuildVars.PERSONAL_CHANNEL_ENABLED) { channels.invalidate();
         channels.subscribe(() -> {
             if (listView != null) {
                 listView.adapter.update(true);
             }
         });
-        channels.fetch();
+        channels.fetch();}
         birthdayInfo = null;
         if (listView != null) {
             listView.adapter.update(true);
@@ -644,7 +644,7 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
         lastNameEdit.setText(currentLastName = user.last_name);
         bioEdit.setText(currentBio = userFull.about);
         birthday = currentBirthday = userFull.birthday;
-        if ((userFull.flags2 & 64) != 0) {
+        if (BuildVars.PERSONAL_CHANNEL_ENABLED && (userFull.flags2 & 64) != 0) {
             currentChannel = userFull.personal_channel_id;
             channel = getMessagesController().getChat(currentChannel);
         } else {

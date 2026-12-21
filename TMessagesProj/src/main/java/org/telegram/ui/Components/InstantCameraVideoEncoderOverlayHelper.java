@@ -8,6 +8,7 @@ import android.opengl.GLUtils;
 import androidx.annotation.RawRes;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.R;
 
@@ -237,7 +238,7 @@ public class InstantCameraVideoEncoderOverlayHelper {
             GLES20.glUseProgram(0);
         }
 
-        {
+        if (BuildVars.ROUND_VIDEO_WATERMARK_ENABLED) {
             final Program program = programRenderWatermark;
 
             GLES20.glEnable(GLES20.GL_BLEND);

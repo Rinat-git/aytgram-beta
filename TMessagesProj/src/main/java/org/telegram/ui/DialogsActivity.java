@@ -6301,6 +6301,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     }
 
     private void createGroupForThis() {
+        if (!BuildVars.CHANNEL_CREATE_ENABLED && requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast) return;
         AlertDialog progress = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
         if (requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast) {
             Bundle args = new Bundle();
@@ -6395,7 +6396,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     BaseFragment[] lastFragments = new BaseFragment[]{fragment, null};
                     Utilities.doCallbacks(
                             next -> {
-                                if (requestPeerType.has_username != null && requestPeerType.has_username) {
+                                if (BuildVars.CHANNEL_CREATE_ENABLED && requestPeerType.has_username != null && requestPeerType.has_username) {
                                     Bundle args = new Bundle();
                                     args.putInt("step", 1);
                                     args.putLong("chat_id", chatId);

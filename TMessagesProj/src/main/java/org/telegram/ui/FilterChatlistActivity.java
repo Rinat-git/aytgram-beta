@@ -1324,7 +1324,7 @@ frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT
             }
 
             QRCodeBottomSheet qrCodeBottomSheet = new QRCodeBottomSheet(getContext(), LocaleController.getString(R.string.InviteByQRCode), lastUrl, LocaleController.getString(R.string.QRCodeLinkHelpFolder), false);
-            qrCodeBottomSheet.setCenterAnimation(R.raw.qr_code_logo);
+            qrCodeBottomSheet.setCenterImage(R.drawable.qr_logo_aytgram_color);
             qrCodeBottomSheet.show();
         }
 
