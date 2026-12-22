@@ -90,7 +90,8 @@ public class LogoutActivity extends BaseFragment {
         }
         cacheRow = rowCount++;
         phoneRow = rowCount++;
-        supportRow = rowCount++;
+        supportRow = -1;
+//        supportRow = rowCount++;
         alternativeSectionRow = rowCount++;
         logoutRow = rowCount++;
         logoutSectionRow = rowCount++;
@@ -147,8 +148,8 @@ public class LogoutActivity extends BaseFragment {
                 presentFragment(new CacheControlActivity());
             } else if (position == phoneRow) {
                 presentFragment(new ActionIntroActivity(ActionIntroActivity.ACTION_TYPE_CHANGE_PHONE_NUMBER));
-            } else if (position == supportRow) {
-                showDialog(AlertsCreator.createSupportAlert(LogoutActivity.this, null));
+//            } else if (position == supportRow) {
+//                showDialog(AlertsCreator.createSupportAlert(LogoutActivity.this, null));
             } else if (position == logoutRow) {
                 if (getParentActivity() == null) {
                     return;
@@ -266,8 +267,8 @@ public class LogoutActivity extends BaseFragment {
                         view.setTextAndValueAndIcon(getString(R.string.ClearCache), getString(R.string.ClearCacheInfo), R.drawable.msg_clearcache, true);
                     } else if (position == phoneRow) {
                         view.setTextAndValueAndIcon(getString(R.string.ChangePhoneNumber), getString(R.string.ChangePhoneNumberInfo), R.drawable.msg_newphone, true);
-                    } else if (position == supportRow) {
-                        view.setTextAndValueAndIcon(getString(R.string.ContactSupport), getString(R.string.ContactSupportInfo), R.drawable.msg_help, false);
+//                    } else if (position == supportRow) {
+//                        view.setTextAndValueAndIcon(getString(R.string.ContactSupport), getString(R.string.ContactSupportInfo), R.drawable.msg_help, false);
                     }
                     break;
                 }
@@ -292,7 +293,7 @@ public class LogoutActivity extends BaseFragment {
         @Override
         public boolean isEnabled(RecyclerView.ViewHolder holder) {
             int position = holder.getAdapterPosition();
-            return position == addAccountRow || position == passcodeRow || position == cacheRow || position == phoneRow || position == supportRow || position == logoutRow;
+            return position == addAccountRow || position == passcodeRow || position == cacheRow || position == phoneRow /*|| position == supportRow*/ || position == logoutRow;
         }
 
         @Override
@@ -334,7 +335,7 @@ public class LogoutActivity extends BaseFragment {
         public int getItemViewType(int position) {
             if (position == alternativeHeaderRow) {
                 return 0;
-            } else if (position == addAccountRow || position == passcodeRow || position == cacheRow || position == phoneRow || position == supportRow) {
+            } else if (position == addAccountRow || position == passcodeRow || position == cacheRow || position == phoneRow /*|| position == supportRow*/) {
                 return 1;
             } else if (position == alternativeSectionRow) {
                 return 2;
