@@ -918,7 +918,7 @@ public final class BulletinFactory {
 
     public Bulletin createReportSent(Theme.ResourcesProvider resourcesProvider) {
         final Bulletin.LottieLayout layout = new Bulletin.LottieLayout(getContext(), resourcesProvider);
-        layout.setAnimation(R.raw.chats_infotip);
+        layout.imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_aytgram_logo).mutate());
         layout.textView.setText(LocaleController.getString(R.string.ReportChatSent));
         return create(layout, Bulletin.DURATION_SHORT);
     }

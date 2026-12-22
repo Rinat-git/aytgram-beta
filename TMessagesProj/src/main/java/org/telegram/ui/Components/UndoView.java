@@ -619,7 +619,8 @@ public class UndoView extends FrameLayout implements Theme.Colorable {
                 subinfoTextView.setSingleLine(false);
                 infoText = LocaleController.getString(R.string.ReportChatSent);
                 subInfoText = LocaleController.formatString("ReportSentInfo", R.string.ReportSentInfo);
-                icon = R.raw.ic_admin;
+                icon = R.drawable.ic_aytgram_logo;
+                iconIsDrawable = true;
                 timeLeft = 4000;
             } else if (action == ACTION_VOIP_INVITED) {
                 TLRPC.User user = (TLRPC.User) infoObject;

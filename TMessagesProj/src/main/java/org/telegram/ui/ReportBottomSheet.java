@@ -933,7 +933,7 @@ public class ReportBottomSheet extends BottomSheet {
                             if (bf == null) return;
                             bf
                                 .createSimpleBulletin(
-                                    R.raw.msg_antispam,
+                                    context.getResources().getDrawable(R.drawable.ic_aytgram_logo).mutate(),
                                     LocaleController.getString(R.string.ReportChatSent),
                                     LocaleController.getString(R.string.Reported2)
                                 )
@@ -962,7 +962,7 @@ public class ReportBottomSheet extends BottomSheet {
                         if (bf == null) return;
                         bf
                             .createSimpleBulletin(
-                                    R.raw.msg_antispam,
+                                    context.getResources().getDrawable(R.drawable.ic_aytgram_logo).mutate(),
                                     LocaleController.getString(R.string.ReportChatSent),
                                     LocaleController.getString(R.string.Reported2)
                             )
