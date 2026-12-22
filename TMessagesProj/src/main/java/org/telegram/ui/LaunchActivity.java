@@ -1280,7 +1280,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
      * false when handling was deferred (account switch or dialog).
      */
     private boolean routeTelegramLinkToTelegramAccount(Intent intent, int[] intentAccount, Browser.Progress progress) {
-        OwpengramServer server = OwpengramServers.getServerForAccount(intentAccount[0]);
+        return true;
+/*        OwpengramServer server = OwpengramServers.getServerForAccount(intentAccount[0]);
         if (server == null || server.isTelegram) {
             return true; // already on a Telegram account (or legacy/unknown — allow)
         }
@@ -1293,7 +1294,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             return false;
         }
         switchAndReopen(intent, tgAccount);
-        return false;
+        return false;*/
     }
 
     /**
@@ -2198,7 +2199,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                     // account's me_url_prefix and that server advertises owpengram=true.
                                     int owpengramAccount = OwpengramServers.findOwpengramAccountForHost(host);
                                     boolean isOwpengram = owpengramAccount >= 0;
-                                    if (host.equals("telegram.me") || host.equals("t.me") || host.equals("telegram.dog") || isPrefix || isOwpengram) {
+                                    if ((BuildVars.TELEGRAM_LINKS_ENABLED && (host.equals("telegram.me") || host.equals("t.me") || host.equals("telegram.dog") || isPrefix)) || isOwpengram || host.equals(BuildVars.LINK_HOST)) {
                                         if (isOwpengram) {
                                             // Route on the AytGram account that owns this host (switch if needed).
                                             if (!routeOwpengramLinkToOwpengramAccount(owpengramAccount, intent, intentAccount, progress)) {
@@ -8806,7 +8807,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             title = "Connecting";
             titleId = R.string.Connecting;
         }
-        if (currentConnectionState == ConnectionsManager.ConnectionStateConnecting || currentConnectionState == ConnectionsManager.ConnectionStateConnectingToProxy) {
+        if (BuildVars.PROXY_ON_CONNECTING_ENABLED && (currentConnectionState == ConnectionsManager.ConnectionStateConnecting || currentConnectionState == ConnectionsManager.ConnectionStateConnectingToProxy)) {
             action = () -> {
                 BaseFragment lastFragment = null;
                 if (AndroidUtilities.isTablet()) {

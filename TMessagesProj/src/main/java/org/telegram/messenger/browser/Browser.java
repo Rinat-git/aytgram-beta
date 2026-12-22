@@ -776,11 +776,12 @@ public class Browser {
             host = uri.getHost();
             host = host != null ? host.toLowerCase() : "";
         }
-
+        boolean ownLink = false;
         // AytGram self-hosted invite/username link: a host matching an AytGram
         // account's me_url_prefix is internal — rewrite to t.me so the checks below
         // route it into the app instead of opening a browser.
-        if (OwpengramServers.findOwpengramAccountForHost(host) >= 0) {
+        if (host.equals(BuildVars.LINK_HOST) || OwpengramServers.findOwpengramAccountForHost(host) >= 0) {
+            ownLink = true;
             uri = Uri.parse("https://t.me" + (TextUtils.isEmpty(uri.getPath()) ? "/" : uri.getPath()) + (TextUtils.isEmpty(uri.getQuery()) ? "" : "?" + uri.getQuery()));
             host = uri.getHost();
             host = host != null ? host.toLowerCase() : "";
@@ -802,7 +803,7 @@ public class Browser {
         } else if ("owpg".equals(uri.getScheme())) {
             // AytGram self-hosted scheme — always internal (routed to the owning server).
             return true;
-        } else if ("telegram.dog".equals(host)) {
+        } else if ((ownLink || BuildVars.TELEGRAM_LINKS_ENABLED) && "telegram.dog".equals(host)) {
             String path = uri.getPath();
             if (path != null && path.length() > 1) {
                 if (all) {
@@ -817,7 +818,7 @@ public class Browser {
                 }
                 return true;
             }
-        } else if ("telegram.me".equals(host) || "t.me".equals(host)) {
+        } else if ((ownLink || BuildVars.TELEGRAM_LINKS_ENABLED) && ("telegram.me".equals(host) || "t.me".equals(host))) {
             String path = uri.getPath();
             if (path != null && path.length() > 1) {
                 if (all) {

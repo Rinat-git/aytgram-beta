@@ -145,6 +145,7 @@ public class LinkManager {
     }
 
     private boolean handleHttp(Uri uri) {
+        if (!BuildVars.TELEGRAM_LINKS_ENABLED) return false;
         final String host = uri.getHost();
         if (host == null) return false;
         final Matcher prefixMatcher = LaunchActivity.PREFIX_T_ME_PATTERN.matcher(host.toLowerCase());
@@ -1871,7 +1872,7 @@ public class LinkManager {
                     String host = uri.getHost().toLowerCase();
                     Matcher prefixMatcher = LaunchActivity.PREFIX_T_ME_PATTERN.matcher(host);
                     boolean isPrefix = prefixMatcher.find();
-                    if (host.equals("telegram.me") || host.equals("t.me") || host.equals("telegram.dog") || isPrefix) {
+                    if (BuildVars.TELEGRAM_LINKS_ENABLED && (host.equals("telegram.me") || host.equals("t.me") || host.equals("telegram.dog") || isPrefix)) {
                         ArrayList<String> segments = new ArrayList<>(uri.getPathSegments());
                         if (segments.size() > 0 && segments.get(0).equals("s")) {
                             segments.remove(0);

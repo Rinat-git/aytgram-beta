@@ -113,8 +113,8 @@ public class OwpengramServers {
     public static OwpengramServer aytgramServer() {
         OwpengramServer s = new OwpengramServer();
         s.id                 = ID_AYTGRAM;
-        s.name               = "Server184";
-        s.description        = "Test server AytGram";
+        s.name               = "AytGram";
+        s.description        = "Official AytGram server";
         s.host               = DEFAULT_HOST;
         s.port               = DEFAULT_PORT;
         s.isOfficial         = true;

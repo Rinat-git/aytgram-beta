@@ -168,7 +168,7 @@ public class AddServerFragment extends BaseFragment {
         content.addView(advancedHeader);
         LinearLayout section3 = buildCard(context);
         multiDcToggle = buildToggleRow(context, "Multi-DC mode",
-                "Only for Telegram-compatible servers", false);
+                "For servers with several data centers", false);
         section3.addView(multiDcToggle);
 
         // Main DC selector — single-server only. Hidden when Multi-DC is on

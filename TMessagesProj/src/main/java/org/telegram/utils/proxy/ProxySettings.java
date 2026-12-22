@@ -8,6 +8,7 @@ import android.util.Base64;
 import androidx.annotation.NonNull;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BuildVars;
 
 import java.io.UnsupportedEncodingException;
 import java.net.IDN;
@@ -235,7 +236,7 @@ public final class ProxySettings {
                 }
 
                 host = host.toLowerCase();
-                if (!host.equals("telegram.me") && !host.equals("t.me") && !host.equals("telegram.dog")) {
+                if (!host.equals(BuildVars.LINK_HOST) && !(BuildVars.TELEGRAM_LINKS_ENABLED && (host.equals("telegram.me") || host.equals("t.me") || host.equals("telegram.dog")))) {
                     return null;
                 }
 

@@ -194,7 +194,6 @@ public class ServerInfoFragment extends BaseFragment {
         badges.setGravity(Gravity.CENTER);
         badges.setPadding(0, dp(6), 0, 0);
         if (server.isOfficial)  badges.addView(buildBadge(context, "Official"));
-        if (server.isTelegram)  badges.addView(buildBadge(context, "Telegram"));
         badges.addView(buildBadge(context, server.multiDc ? "Multi-DC" : "Single DC"));
         hero.addView(badges);
 

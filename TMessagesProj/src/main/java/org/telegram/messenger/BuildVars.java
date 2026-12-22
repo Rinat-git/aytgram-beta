@@ -34,6 +34,10 @@ public class BuildVars {
     public static final boolean AI_EDITOR_ENABLED = false;
     public static boolean RICH_EDITOR_ENABLED = false;
     public static final boolean ROUND_MENU = true;
+    public static boolean PROXY_ON_CONNECTING_ENABLED = false;
+    public static boolean TELEGRAM_LINKS_ENABLED = false;
+    public static final String LINK_HOST = "aytapp.kz";
+    public static final String LINK_BASE = "https://" + LINK_HOST + "/";
     public static boolean USE_CLOUD_STRINGS = true;
     public static boolean CHECK_UPDATES = true;
     public static boolean NO_SCOPED_STORAGE = Build.VERSION.SDK_INT <= 29;
